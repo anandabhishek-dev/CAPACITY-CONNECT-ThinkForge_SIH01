@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>CAPACITY CONNECT | Trainee Dashboard</title>
+
+    <link
+        rel="stylesheet"
+        href="trainee-dashboard.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- ================================================= -->
+    <!-- APP -->
+    <!-- ================================================= -->
+
+    <div class="app">
+
+
+        <!-- ================================================= -->
+        <!-- SIDEBAR -->
+        <!-- ================================================= -->
+
+        <aside class="sidebar">
+
+
+            <div class="brand">
+
+                <div class="brand-mark">
+                    CC
+                </div>
+
+                <div>
+
+                    <strong>
+                        CAPACITY
+                    </strong>
+
+                    <span>
+                        CONNECT
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- USER -->
+
+            <div class="user-mini">
+
+                <div class="avatar">
+                    T
+                </div>
+
+                <div>
+
+                    <strong id="sidebarName">
+                        Trainee
+                    </strong>
+
+                    <span>
+                        Trainee
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- NAVIGATION -->
+
+            <nav class="navigation">
+
+
+                <p class="nav-title">
+                    LEARNING
+                </p>
+
+
+                <button
+                    class="nav-item active"
+                    onclick="showSection('dashboard', this)"
+                >
+
+                    <span>⌂</span>
+
+                    Dashboard
+
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    onclick="showSection('courses', this)"
+                >
+
+                    <span>▣</span>
+
+                    My Courses
+
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    onclick="showSection('resources', this)"
+                >
+
+                    <span>◫</span>
+
+                    Learning Resources
+
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    onclick="showSection('assessments', this)"
+                >
+
+                    <span>✓</span>
+
+                    Assessments
+
+                </button>
+
+
+                <p class="nav-title">
+
+                    DEVELOPMENT
+
+                </p>
+
+
+                <button
+                    class="nav-item"
+                    onclick="showSection('progress', this)"
+                >
+
+                    <span>◔</span>
+
+                    My Progress
+
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    onclick="showSection('certificates', this)"
+                >
+
+                    <span>◇</span>
+
+                    Certificates
+
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    onclick="showSection('profile', this)"
+                >
+
+                    <span>◎</span>
+
+                    My Profile
+
+                </button>
+
+
+            </nav>
+
+
+            <!-- BOTTOM -->
+
+            <div class="sidebar-bottom">
+
+                <button class="help-button">
+
+                    <span>?</span>
+
+                    Help & Support
+
+                </button>
+
+
+                <button
+                    class="logout-button"
+                    onclick="logout()"
+                >
+
+                    <span>↪</span>
+
+                    Logout
+
+                </button>
+
+            </div>
+
+
+        </aside>
+
+
+        <!-- ================================================= -->
+        <!-- MAIN -->
+        <!-- ================================================= -->
+
+        <main class="main">
+
+
+            <!-- TOP BAR -->
+
+            <header class="topbar">
+
+
+                <div>
+
+                    <p class="breadcrumb">
+                        Trainee Portal
+                    </p>
+
+                    <h1 id="pageTitle">
+                        Dashboard
+                    </h1>
+
+                </div>
+
+
+                <div class="top-actions">
+
+
+                    <button class="notification">
+
+                        🔔
+
+                        <span></span>
+
+                    </button>
+
+
+                    <div class="top-profile">
+
+                        <div class="avatar small">
+                            T
+                        </div>
+
+                        <div>
+
+                            <strong id="topName">
+                                Trainee
+                            </strong>
+
+                            <span>
+                                Trainee
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </header>
+
+
+            <!-- ================================================= -->
+            <!-- DASHBOARD -->
+            <!-- ================================================= -->
+
+            <section
+                id="dashboard"
+                class="page-section active-section"
+            >
+
+
+                <div class="welcome">
+
+                    <div>
+
+                        <p>
+                            YOUR LEARNING JOURNEY
+                        </p>
+
+                        <h2>
+                            Good morning,
+                            <span id="welcomeName">
+                                Trainee
+                            </span> 👋
+                        </h2>
+
+                        <span>
+                            Keep learning, keep growing and build
+                            your professional capabilities.
+                        </span>
+
+                    </div>
+
+
+                    <div class="welcome-icon">
+                        ✦
+                    </div>
+
+                </div>
+
+
+                <!-- STATS -->
+
+                <div class="stats">
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            ▣
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Enrolled Courses
+                            </span>
+
+                            <strong>
+                                04
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            ◔
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Overall Progress
+                            </span>
+
+                            <strong>
+                                68%
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            ✓
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Assessments
+                            </span>
+
+                            <strong>
+                                12
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            ◇
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Certificates
+                            </span>
+
+                            <strong>
+                                02
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- CONTENT GRID -->
+
+                <div class="dashboard-grid">
+
+
+                    <!-- CONTINUE LEARNING -->
+
+                    <div class="panel large-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h3>
+                                    Continue Learning
+                                </h3>
+
+                                <span>
+                                    Pick up where you left off
+                                </span>
+
+                            </div>
+
+                            <button
+                                onclick="showSectionById('courses')"
+                            >
+                                View all →
+                            </button>
+
+                        </div>
+
+
+                        <div class="course-progress">
+
+
+                            <div class="course-icon">
+                                AI
+                            </div>
+
+
+                            <div class="course-info">
+
+                                <strong>
+                                    Applied Artificial Intelligence
+                                </strong>
+
+                                <span>
+                                    Module 4 · Machine Learning Basics
+                                </span>
+
+
+                                <div class="progress-row">
+
+                                    <div class="progress-bar">
+
+                                        <div
+                                            class="progress-fill"
+                                            style="width: 78%"
+                                        ></div>
+
+                                    </div>
+
+                                    <span>
+                                        78%
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <button class="continue-button">
+                                Continue
+                            </button>
+
+                        </div>
+
+
+                        <div class="course-progress">
+
+
+                            <div class="course-icon second">
+                                DS
+                            </div>
+
+
+                            <div class="course-info">
+
+                                <strong>
+                                    Data Science Fundamentals
+                                </strong>
+
+                                <span>
+                                    Module 2 · Data Visualization
+                                </span>
+
+
+                                <div class="progress-row">
+
+                                    <div class="progress-bar">
+
+                                        <div
+                                            class="progress-fill"
+                                            style="width: 52%"
+                                        ></div>
+
+                                    </div>
+
+                                    <span>
+                                        52%
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <button class="continue-button">
+                                Continue
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- UPCOMING -->
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h3>
+                                    Upcoming Assessments
+                                </h3>
+
+                                <span>
+                                    Don't miss your deadlines
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="assessment">
+
+
+                            <div class="date-box">
+
+                                <strong>
+                                    28
+                                </strong>
+
+                                <span>
+                                    AUG
+                                </span>
+
+                            </div>
+
+
+                            <div>
+
+                                <strong>
+                                    Machine Learning MCQ
+                                </strong>
+
+                                <span>
+                                    20 Questions · 30 min
+                                </span>
+
+                            </div>
+
+
+                            <button>
+                                Start
+                            </button>
+
+                        </div>
+
+
+                        <div class="assessment">
+
+
+                            <div class="date-box">
+
+                                <strong>
+                                    02
+                                </strong>
+
+                                <span>
+                                    SEP
+                                </span>
+
+                            </div>
+
+
+                            <div>
+
+                                <strong>
+                                    Data Analytics Quiz
+                                </strong>
+
+                                <span>
+                                    15 Questions · 20 min
+                                </span>
+
+                            </div>
+
+
+                            <button>
+                                View
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- RECOMMENDATIONS -->
+
+                <div class="panel recommendations">
+
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <h3>
+                                Recommended For You
+                            </h3>
+
+                            <span>
+                                Based on your skills and interests
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="recommendation-grid">
+
+
+                        <div class="recommendation-card">
+
+                            <span class="course-tag">
+                                RECOMMENDED
+                            </span>
+
+                            <h3>
+                                Python for Data Analysis
+                            </h3>
+
+                            <p>
+                                Strengthen your Python and analytical
+                                programming skills.
+                            </p>
+
+                            <button>
+                                Explore Course →
+                            </button>
+
+                        </div>
+
+
+                        <div class="recommendation-card">
+
+                            <span class="course-tag">
+                                SKILL GAP
+                            </span>
+
+                            <h3>
+                                Advanced SQL
+                            </h3>
+
+                            <p>
+                                Improve database and data management
+                                capabilities.
+                            </p>
+
+                            <button>
+                                Explore Course →
+                            </button>
+
+                        </div>
+
+
+                        <div class="recommendation-card">
+
+                            <span class="course-tag">
+                                POPULAR
+                            </span>
+
+                            <h3>
+                                Communication Skills
+                            </h3>
+
+                            <p>
+                                Develop professional communication
+                                and presentation skills.
+                            </p>
+
+                            <button>
+                                Explore Course →
+                            </button>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+            </section>
+
+
+            <!-- ================================================= -->
+            <!-- OTHER SECTIONS -->
+            <!-- ================================================= -->
+
+            <section
+                id="courses"
+                class="page-section"
+            >
+
+                <div class="section-heading">
+
+                    <h2>
+                        My Courses
+                    </h2>
+
+                    <p>
+                        Manage your enrolled learning programs.
+                    </p>
+
+                </div>
+
+
+                <div class="empty-development">
+
+                    <span>
+                        ▣
+                    </span>
+
+                    <h3>
+                        Course Library
+                    </h3>
+
+                    <p>
+                        Your enrolled courses and learning
+                        progress will appear here.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <section
+                id="resources"
+                class="page-section"
+            >
+
+                <div class="section-heading">
+
+                    <h2>
+                        Learning Resources
+                    </h2>
+
+                    <p>
+                        Access lectures, presentations and
+                        study materials.
+                    </p>
+
+                </div>
+
+
+                <div class="resource-grid">
+
+                    <div class="resource-card">
+                        <span>▶</span>
+                        <h3>Recorded Lectures</h3>
+                        <p>Watch your course lectures.</p>
+                    </div>
+
+                    <div class="resource-card">
+                        <span>▤</span>
+                        <h3>Presentations</h3>
+                        <p>Access course presentations.</p>
+                    </div>
+
+                    <div class="resource-card">
+                        <span>◫</span>
+                        <h3>Study Materials</h3>
+                        <p>Download learning resources.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <section
+                id="assessments"
+                class="page-section"
+            >
+
+                <div class="section-heading">
+
+                    <h2>
+                        Assessments
+                    </h2>
+
+                    <p>
+                        Attempt subject-wise MCQ assessments
+                        and track your scores.
+                    </p>
+
+                </div>
+
+
+                <div class="empty-development">
+
+                    <span>
+                        ✓
+                    </span>
+
+                    <h3>
+                        Assessment Center
+                    </h3>
+
+                    <p>
+                        Available assessments will appear here.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <section
+                id="progress"
+                class="page-section"
+            >
+
+                <div class="section-heading">
+
+                    <h2>
+                        My Progress
+                    </h2>
+
+                    <p>
+                        Monitor your learning and competency
+                        development.
+                    </p>
+
+                </div>
+
+
+                <div class="progress-overview">
+
+                    <div class="big-progress">
+
+                        <strong>
+                            68%
+                        </strong>
+
+                        <span>
+                            Overall Learning Progress
+                        </span>
+
+                    </div>
+
+
+                    <div class="skill-list">
+
+                        <div>
+                            <span>Technical Skills</span>
+                            <strong>76%</strong>
+                        </div>
+
+                        <div>
+                            <span>Communication</span>
+                            <strong>62%</strong>
+                        </div>
+
+                        <div>
+                            <span>Data Analysis</span>
+                            <strong>70%</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <section
+                id="certificates"
+                class="page-section"
+            >
+
+                <div class="section-heading">
+
+                    <h2>
+                        Certificates
+                    </h2>
+
+                    <p>
+                        Manage your professional certifications.
+                    </p>
+
+                </div>
+
+
+                <div class="certificate-card">
+
+                    <div class="certificate-icon">
+                        ◇
+                    </div>
+
+                    <div>
+
+                        <span>
+                            CERTIFICATE
+                        </span>
+
+                        <h3>
+                            Data Analytics Fundamentals
+                        </h3>
+
+                        <p>
+                            Issued by CAPACITY CONNECT
+                        </p>
+
+                    </div>
+
+                    <button>
+                        View Certificate
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <section
+                id="profile"
+                class="page-section"
+            >
+
+                <div class="section-heading">
+
+                    <h2>
+                        My Profile
+                    </h2>
+
+                    <p>
+                        Keep your professional information updated.
+                    </p>
+
+                </div>
+
+
+                <div class="profile-layout">
+
+
+                    <div class="profile-card">
+
+                        <div class="profile-avatar">
+                            T
+                        </div>
+
+                        <h3 id="profileName">
+                            Trainee
+                        </h3>
+
+                        <span>
+                            Trainee
+                        </span>
+
+                        <button>
+                            Edit Profile
+                        </button>
+
+                    </div>
+
+
+                    <div class="profile-details">
+
+                        <div class="detail">
+
+                            <span>
+                                Qualifications
+                            </span>
+
+                            <strong>
+                                Add qualification
+                            </strong>
+
+                        </div>
+
+
+                        <div class="detail">
+
+                            <span>
+                                Work Experience
+                            </span>
+
+                            <strong>
+                                Add experience
+                            </strong>
+
+                        </div>
+
+
+                        <div class="detail">
+
+                            <span>
+                                Skills
+                            </span>
+
+                            <strong>
+                                Python · Data Analysis
+                            </strong>
+
+                        </div>
+
+
+                        <div class="detail">
+
+                            <span>
+                                Interests
+                            </span>
+
+                            <strong>
+                                AI · Technology
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+
+    <script src="trainee-dashboard.js"></script>
+
+</body>
+
+</html>
