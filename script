@@ -1,6 +1,10 @@
 let selectedRole = "trainee";
 
 
+// ============================================================
+// SHOW LOGIN
+// ============================================================
+
 function showLogin() {
 
     document
@@ -20,6 +24,10 @@ function showLogin() {
         .classList.remove("active");
 }
 
+
+// ============================================================
+// SHOW REGISTER
+// ============================================================
 
 function showRegister() {
 
@@ -41,6 +49,10 @@ function showRegister() {
 }
 
 
+// ============================================================
+// SELECT ROLE
+// ============================================================
+
 function selectRole(button, role) {
 
     selectedRole = role;
@@ -56,6 +68,10 @@ function selectRole(button, role) {
     button.classList.add("active-role");
 }
 
+
+// ============================================================
+// SHOW / HIDE PASSWORD
+// ============================================================
 
 function togglePassword(id, button) {
 
@@ -76,13 +92,20 @@ function togglePassword(id, button) {
 }
 
 
-function login() {
+// ============================================================
+// LOGIN
+// ============================================================
+
+async function login() {
 
     const email =
-        document.getElementById("loginEmail").value;
+        document.getElementById("loginEmail").value.trim();
 
     const password =
         document.getElementById("loginPassword").value;
+
+
+    // Check empty fields
 
     if (email === "" || password === "") {
 
@@ -91,23 +114,87 @@ function login() {
         return;
     }
 
-    alert(
-        "Login UI working.\n\n" +
-        "FastAPI will be connected here."
-    );
+
+    try {
+
+        const response = await fetch(
+            "http://127.0.0.1:8000/api/auth/login",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+
+                    email: email,
+
+                    password: password
+
+                })
+            }
+        );
+
+
+        const data = await response.json();
+
+
+        // Backend returned an error
+
+        if (!response.ok) {
+
+            alert(data.detail);
+
+            return;
+        }
+
+
+        // Login successful
+
+        alert(
+            "Login successful!\n\n" +
+
+            "Welcome " + data.name + "\n" +
+
+            "User ID: " + data.user_id + "\n" +
+
+            "Role: " + data.role
+        );
+
+
+        console.log("Logged in user:", data);
+
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert(
+            "Unable to connect to CAPACITY CONNECT server.\n\n" +
+            "Please make sure FastAPI is running."
+        );
+    }
 }
 
 
-function register() {
+// ============================================================
+// REGISTER
+// ============================================================
+
+async function register() {
 
     const name =
-        document.getElementById("name").value;
+        document.getElementById("name").value.trim();
 
     const email =
-        document.getElementById("email").value;
+        document.getElementById("email").value.trim();
 
     const password =
         document.getElementById("password").value;
+
+
+    // Check empty fields
 
     if (
         name === "" ||
@@ -120,8 +207,82 @@ function register() {
         return;
     }
 
-    alert(
-        "Registration UI working.\n\n" +
-        "Role: " + selectedRole
-    );
+
+    try {
+
+        const response = await fetch(
+            "http://127.0.0.1:8000/api/auth/register",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+
+                    name: name,
+
+                    email: email,
+
+                    password: password,
+
+                    role: selectedRole
+
+                })
+            }
+        );
+
+
+        const data = await response.json();
+
+
+        // Backend returned an error
+
+        if (!response.ok) {
+
+            alert(data.detail);
+
+            return;
+        }
+
+
+        // Registration successful
+
+        alert(
+            "Registration successful!\n\n" +
+
+            "Name: " + name + "\n" +
+
+            "User ID: " + data.user_id + "\n" +
+
+            "Role: " + data.role + "\n\n" +
+
+            "Your account is awaiting admin approval."
+        );
+
+
+        // Clear registration fields
+
+        document.getElementById("name").value = "";
+
+        document.getElementById("email").value = "";
+
+        document.getElementById("password").value = "";
+
+
+        // Return to login
+
+        showLogin();
+
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert(
+            "Unable to connect to CAPACITY CONNECT server.\n\n" +
+            "Please make sure FastAPI is running."
+        );
+    }
 }
