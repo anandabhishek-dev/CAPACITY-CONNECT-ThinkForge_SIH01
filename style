@@ -1,46 +1,90 @@
+/* ============================================================
+   CAPACITY CONNECT — AUTHENTICATION UI
+   SIH 2026 | Problem Statement 26075
+   ============================================================ */
+
+
+/* ============================================================
+   RESET
+   ============================================================ */
+
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
+
+/* ============================================================
+   BODY
+   ============================================================ */
+
 body {
     font-family: Arial, sans-serif;
-    background: #eef3f8;
+    background: #090806;
     min-height: 100vh;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
+    padding: 25px;
 }
+
+
+/* ============================================================
+   MAIN CONTAINER
+   ============================================================ */
 
 .container {
     width: 950px;
     min-height: 600px;
+
     display: flex;
-    background: white;
+
+    background: #12100d;
+
     border-radius: 20px;
     overflow: hidden;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.8),
+        0 0 35px rgba(255, 123, 0, 0.08);
+
+    border: 1px solid rgba(255, 170, 0, 0.08);
 }
 
 
-/* LEFT */
+/* ============================================================
+   LEFT SIDE
+   ============================================================ */
 
 .left {
     width: 45%;
+
     padding: 55px;
+
     color: white;
 
-    background: linear-gradient(
-        145deg,
-        #071b33,
-        #0d4772
-    );
+    background:
+        linear-gradient(
+            145deg,
+            #080604,
+            #1c0c03 55%,
+            #3b1800
+        );
 
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
 }
+
+
+/* ============================================================
+   LOGO
+   ============================================================ */
 
 .logo {
     font-size: 17px;
@@ -49,265 +93,521 @@ body {
 }
 
 .logo span {
-    color: #65c7ff;
+    color: #ffaa00;
 }
+
+
+/* ============================================================
+   LEFT CONTENT
+   ============================================================ */
 
 .content {
     margin-top: 30px;
 }
 
 .tag {
-    color: #65c7ff;
+    color: #ff7b00;
+
     font-size: 11px;
     letter-spacing: 1.5px;
     font-weight: bold;
+
     margin-bottom: 25px;
 }
 
 h1 {
     font-size: 62px;
     line-height: 0.98;
+
     letter-spacing: -3px;
+
     margin-bottom: 25px;
 }
 
 h1 span {
-    color: #65c7ff;
+    background:
+        linear-gradient(
+            90deg,
+            #ffc800,
+            #ff5500
+        );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 .description {
-    color: rgba(255,255,255,0.7);
+    color: rgba(255, 230, 210, 0.65);
+
     font-size: 14px;
     line-height: 1.7;
+
     max-width: 330px;
 }
 
 .problem {
-    color: rgba(255,255,255,0.45);
+    color: rgba(230, 195, 180, 0.4);
+
     font-size: 10px;
     letter-spacing: 1.5px;
 }
 
 
-/* RIGHT */
+/* ============================================================
+   RIGHT SIDE
+   ============================================================ */
 
 .right {
     width: 55%;
+
     padding: 55px 65px;
+
+    background: #12100d;
 }
+
+
+/* ============================================================
+   TABS
+   ============================================================ */
 
 .tabs {
     display: flex;
-    border-bottom: 1px solid #ddd;
+
+    border-bottom: 1px solid #29231c;
+
     margin-bottom: 40px;
 }
 
 .tabs button {
     flex: 1;
+
     border: none;
     background: none;
+
     padding: 14px;
+
     font-size: 14px;
     font-weight: bold;
-    color: #7b8794;
+
+    color: #8c7d6e;
+
     cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.tabs button:hover {
+    color: #d5b99a;
 }
 
 .tabs button.active {
-    color: #1769aa;
-    border-bottom: 2px solid #1769aa;
+    color: #ff9d00;
+
+    border-bottom: 2px solid #ff9d00;
 }
+
+
+/* ============================================================
+   HEADINGS
+   ============================================================ */
 
 h2 {
     font-size: 30px;
-    color: #142b46;
+
+    color: #fff8f0;
+
     margin-bottom: 8px;
 }
 
 .subtitle {
-    color: #7b8794;
+    color: #8c7d6e;
+
     font-size: 13px;
+
     margin-bottom: 30px;
+
+    line-height: 1.5;
 }
+
+
+/* ============================================================
+   LABELS
+   ============================================================ */
 
 label {
     display: block;
-    color: #344563;
+
+    color: #d1c2b0;
+
     font-size: 12px;
     font-weight: bold;
+
     margin-bottom: 8px;
     margin-top: 18px;
 }
 
+
+/* ============================================================
+   INPUTS
+   ============================================================ */
+
 input {
     width: 100%;
     height: 48px;
-    border: 1px solid #dce2e8;
+
+    border: 1px solid #2e261d;
+
     border-radius: 8px;
+
     padding: 0 14px;
+
     font-size: 13px;
+
     outline: none;
+
+    background: #0b0907;
+    color: #fff8f0;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+input::placeholder {
+    color: #695e52;
+}
+
+input:hover {
+    border-color: #4a3a2b;
 }
 
 input:focus {
-    border-color: #2684ff;
-    box-shadow: 0 0 0 3px rgba(38,132,255,0.08);
+    border-color: #ff9d00;
+
+    box-shadow:
+        0 0 0 3px rgba(255, 157, 0, 0.15);
+
+    background: #0e0b08;
 }
 
 
-/* PASSWORD */
+/* ============================================================
+   PASSWORD
+   ============================================================ */
 
 .password-box {
     position: relative;
 }
 
 .password-box input {
-    padding-right: 60px;
+    padding-right: 65px;
 }
 
 .password-box button {
     position: absolute;
+
     right: 10px;
     top: 13px;
+
     border: none;
     background: none;
-    color: #1769aa;
+
+    color: #ff9d00;
+
     font-size: 11px;
+    font-weight: bold;
+
     cursor: pointer;
+
+    padding: 4px 5px;
+
+    transition: color 0.2s ease;
+}
+
+.password-box button:hover {
+    color: #ffc800;
 }
 
 
-/* OPTIONS */
+/* ============================================================
+   OPTIONS
+   ============================================================ */
 
 .options {
     display: flex;
+
     justify-content: space-between;
     align-items: center;
+
     margin-top: 18px;
 }
 
 .options a {
-    color: #1769aa;
+    color: #ff9d00;
+
     font-size: 11px;
+
     text-decoration: none;
+
+    transition: color 0.2s ease;
+}
+
+.options a:hover {
+    color: #ffc800;
 }
 
 .remember {
     margin: 0;
+
     display: flex;
     align-items: center;
+
     gap: 6px;
+
     font-weight: normal;
+
+    color: #a89988;
 }
 
 .remember input {
     width: auto;
     height: auto;
+
+    accent-color: #ff7b00;
+
+    cursor: pointer;
 }
 
 
-/* BUTTON */
+/* ============================================================
+   MAIN BUTTON
+   ============================================================ */
 
 .main-button {
     width: 100%;
     height: 50px;
+
     margin-top: 25px;
+
     border: none;
     border-radius: 8px;
 
-    background: #0b1f3a;
-    color: white;
+    background:
+        linear-gradient(
+            90deg,
+            #e65c00,
+            #f9d423
+        );
+
+    color: #0b0907;
 
     font-size: 14px;
     font-weight: bold;
 
     cursor: pointer;
 
-    transition: 0.2s;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        filter 0.2s ease;
+
+    box-shadow:
+        0 4px 15px rgba(230, 92, 0, 0.25);
 }
 
 .main-button:hover {
-    background: #1769aa;
+    background:
+        linear-gradient(
+            90deg,
+            #ff6a00,
+            #ffee55
+        );
+
+    box-shadow:
+        0 6px 20px rgba(255, 106, 0, 0.4);
+
     transform: translateY(-1px);
 }
 
+.main-button:active {
+    transform: translateY(0);
 
-/* REGISTER ROLES */
+    box-shadow:
+        0 3px 10px rgba(230, 92, 0, 0.25);
+}
+
+.main-button:disabled {
+    opacity: 0.6;
+
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+
+/* ============================================================
+   REGISTER ROLES
+   ============================================================ */
 
 .roles {
     display: flex;
+
     gap: 8px;
 }
 
 .role {
     flex: 1;
+
+    min-height: 68px;
+
     padding: 13px 8px;
-    background: white;
-    border: 1px solid #dce2e8;
+
+    background: #0b0907;
+
+    border: 1px solid #2e261d;
+
     border-radius: 8px;
+
     cursor: pointer;
+
     text-align: left;
+
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.role:hover {
+    border-color: #6b4a27;
+
+    transform: translateY(-1px);
 }
 
 .role strong {
     display: block;
+
     font-size: 12px;
-    color: #172b4d;
+
+    color: #fceee0;
 }
 
 .role small {
     display: block;
+
     margin-top: 4px;
+
     font-size: 9px;
-    color: #7b8794;
+
+    color: #7d7063;
 }
 
 .active-role {
-    border-color: #2684ff;
-    background: #eef7ff;
+    border-color: #ff9d00;
+
+    background:
+        linear-gradient(
+            135deg,
+            #1c1208,
+            #291807
+        );
+
+    box-shadow:
+        0 0 0 1px rgba(255, 157, 0, 0.08);
 }
 
 
-/* BOTTOM */
+/* ============================================================
+   BOTTOM TEXT
+   ============================================================ */
 
 .bottom {
     text-align: center;
+
     margin-top: 25px;
-    color: #7b8794;
+
+    color: #7d7063;
+
     font-size: 12px;
 }
 
 .bottom button {
     border: none;
+
     background: none;
-    color: #1769aa;
+
+    color: #ff9d00;
+
     font-weight: bold;
+
     cursor: pointer;
+
     font-size: 12px;
+
+    padding: 0;
 }
+
+.bottom button:hover {
+    color: #ffc800;
+}
+
+
+/* ============================================================
+   SECURITY MESSAGE
+   ============================================================ */
 
 .security {
     text-align: center;
-    color: #a0a9b5;
+
+    color: #574d43;
+
     font-size: 10px;
+
     margin-top: 35px;
 }
 
 
-/* HIDDEN */
+/* ============================================================
+   HIDDEN
+   ============================================================ */
 
 .hidden {
     display: none;
 }
 
 
-/* MOBILE */
+/* ============================================================
+   ACCESSIBILITY
+   ============================================================ */
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+    outline: 2px solid #ff9d00;
+
+    outline-offset: 2px;
+}
+
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
 
 @media (max-width: 800px) {
 
+    body {
+        padding: 15px;
+    }
+
     .container {
-        width: 95%;
+        width: 100%;
+
         flex-direction: column;
+
+        border-radius: 16px;
     }
 
     .left,
@@ -316,7 +616,12 @@ input:focus {
     }
 
     .left {
-        min-height: 350px;
+        min-height: 330px;
+
+        padding: 40px;
+    }
+
+    .right {
         padding: 40px;
     }
 
@@ -324,7 +629,69 @@ input:focus {
         font-size: 45px;
     }
 
+    .description {
+        max-width: 100%;
+    }
+}
+
+
+/* ============================================================
+   SMALL MOBILE DEVICES
+   ============================================================ */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 8px;
+    }
+
+    .container {
+        border-radius: 12px;
+    }
+
+    .left {
+        min-height: 280px;
+
+        padding: 30px;
+    }
+
     .right {
-        padding: 40px;
+        padding: 30px 25px;
+    }
+
+    h1 {
+        font-size: 38px;
+
+        letter-spacing: -2px;
+    }
+
+    .tabs {
+        margin-bottom: 30px;
+    }
+
+    .tabs button {
+        font-size: 12px;
+
+        padding: 12px 8px;
+    }
+
+    h2 {
+        font-size: 25px;
+    }
+
+    .roles {
+        gap: 5px;
+    }
+
+    .role {
+        padding: 10px 6px;
+    }
+
+    .role strong {
+        font-size: 11px;
+    }
+
+    .role small {
+        font-size: 8px;
     }
 }
