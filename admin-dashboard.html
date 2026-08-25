@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Admin Dashboard | Capacity Connect</title>
+
+    <link
+        rel="stylesheet"
+        href="admin-dashboard.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     SIDEBAR
+========================================================= -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+
+        <h2>CAPACITY</h2>
+
+        <span>CONNECT</span>
+
+    </div>
+
+
+    <nav>
+
+        <button
+            class="nav-item active"
+            onclick="showSection('overview')"
+        >
+            Dashboard
+        </button>
+
+
+        <button
+            class="nav-item"
+            onclick="showSection('users')"
+        >
+            User Management
+        </button>
+
+
+        <button
+            class="nav-item"
+            onclick="showSection('roles')"
+        >
+            Role Management
+        </button>
+
+
+        <button
+            class="nav-item"
+            onclick="showSection('courses')"
+        >
+            Course Management
+        </button>
+
+
+        <button
+            class="nav-item"
+            onclick="showSection('trainers')"
+        >
+            Trainers
+        </button>
+
+
+        <button
+            class="nav-item"
+            onclick="showSection('trainees')"
+        >
+            Trainees
+        </button>
+
+
+        <button
+            class="nav-item"
+            onclick="showSection('certifications')"
+        >
+            Certifications
+        </button>
+
+
+        <button
+            class="nav-item"
+            onclick="showSection('assessments')"
+        >
+            Assessment Statistics
+        </button>
+
+
+        <button
+            class="nav-item"
+            onclick="showSection('participation')"
+        >
+            Participation
+        </button>
+
+
+        <button
+            class="nav-item"
+            onclick="showSection('notifications')"
+        >
+            Notifications
+        </button>
+
+
+        <button
+            class="nav-item"
+            onclick="showSection('content')"
+        >
+            Achievements & Content
+        </button>
+
+    </nav>
+
+
+    <button
+        class="logout-btn"
+        onclick="logout()"
+    >
+        Logout
+    </button>
+
+</aside>
+
+
+
+<!-- =========================================================
+     MAIN CONTENT
+========================================================= -->
+
+<main class="main-content">
+
+
+<header class="topbar">
+
+    <div>
+
+        <h1>Admin Dashboard</h1>
+
+        <p>
+            Manage users, courses, learning activities and platform operations.
+        </p>
+
+    </div>
+
+
+    <div class="admin-info">
+
+        <div class="avatar">
+            A
+        </div>
+
+        <div>
+
+            <strong id="adminName">
+                Administrator
+            </strong>
+
+            <small>
+                Admin
+            </small>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================================================
+     OVERVIEW
+========================================================= -->
+
+<section
+    id="overview"
+    class="dashboard-section active-section"
+>
+
+    <h2>Platform Overview</h2>
+
+
+    <div class="stats-grid">
+
+
+        <div class="stat-card">
+
+            <h3 id="totalUsers">
+                0
+            </h3>
+
+            <p>
+                Total Users
+            </p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h3 id="pendingUsers">
+                0
+            </h3>
+
+            <p>
+                Pending Approvals
+            </p>
+
+        </div>
+
+
+        <div class="stat-card">
