@@ -1,0 +1,127 @@
+let selectedRole = "trainee";
+
+
+function showLogin() {
+
+    document
+        .getElementById("loginForm")
+        .classList.remove("hidden");
+
+    document
+        .getElementById("registerForm")
+        .classList.add("hidden");
+
+    document
+        .getElementById("loginTab")
+        .classList.add("active");
+
+    document
+        .getElementById("registerTab")
+        .classList.remove("active");
+}
+
+
+function showRegister() {
+
+    document
+        .getElementById("loginForm")
+        .classList.add("hidden");
+
+    document
+        .getElementById("registerForm")
+        .classList.remove("hidden");
+
+    document
+        .getElementById("loginTab")
+        .classList.remove("active");
+
+    document
+        .getElementById("registerTab")
+        .classList.add("active");
+}
+
+
+function selectRole(button, role) {
+
+    selectedRole = role;
+
+    document
+        .querySelectorAll(".role")
+        .forEach(function (item) {
+
+            item.classList.remove("active-role");
+
+        });
+
+    button.classList.add("active-role");
+}
+
+
+function togglePassword(id, button) {
+
+    const input = document.getElementById(id);
+
+    if (input.type === "password") {
+
+        input.type = "text";
+
+        button.innerText = "Hide";
+
+    } else {
+
+        input.type = "password";
+
+        button.innerText = "Show";
+    }
+}
+
+
+function login() {
+
+    const email =
+        document.getElementById("loginEmail").value;
+
+    const password =
+        document.getElementById("loginPassword").value;
+
+    if (email === "" || password === "") {
+
+        alert("Please enter email and password.");
+
+        return;
+    }
+
+    alert(
+        "Login UI working.\n\n" +
+        "FastAPI will be connected here."
+    );
+}
+
+
+function register() {
+
+    const name =
+        document.getElementById("name").value;
+
+    const email =
+        document.getElementById("email").value;
+
+    const password =
+        document.getElementById("password").value;
+
+    if (
+        name === "" ||
+        email === "" ||
+        password === ""
+    ) {
+
+        alert("Please fill all fields.");
+
+        return;
+    }
+
+    alert(
+        "Registration UI working.\n\n" +
+        "Role: " + selectedRole
+    );
+}
