@@ -21,7 +21,7 @@
         <div class="left">
 
             <div class="logo">
-                CAPACITY <span>CONNECT</span>
+                <h1>CAPACITY <span>CONNECT</span></h1>
             </div>
 
             <div class="content">
@@ -284,20 +284,7 @@
 
                     <!-- ADMIN -->
 
-                    <button
-                        type="button"
-                        class="role"
-                        onclick="selectRole(this, 'admin')">
-
-                        <strong>
-                            Admin
-                        </strong>
-
-                        <small>
-                            Manage platform
-                        </small>
-
-                    </button>
+                    
 
                 </div>
 
