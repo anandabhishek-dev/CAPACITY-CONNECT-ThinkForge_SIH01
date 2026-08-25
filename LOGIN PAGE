@@ -1,0 +1,344 @@
+#python
+import tkinter as tk
+from tkinter import messagebox
+
+
+# ============================================================
+# Temporary User Database
+# ============================================================
+
+users = {
+    "admin@gmail.com": {
+        "name": "System Admin",
+        "password": "12345",
+        "role": "Admin",
+        "user_id": "ADM1001"
+    }
+}
+
+
+# ============================================================
+# Login Window
+# ============================================================
+
+def login():
+    email = email_entry.get().strip()
+    password = password_entry.get()
+
+    if email == "" or password == "":
+        messagebox.showwarning(
+            "Missing Information",
+            "Please enter email and password."
+        )
+        return
+
+    if email not in users:
+        messagebox.showerror(
+            "Login Failed",
+            "Account not found. Please register first."
+        )
+        return
+
+    user = users[email]
+
+    if user["password"] != password:
+        messagebox.showerror(
+            "Login Failed",
+            "Incorrect password."
+        )
+        return
+
+    messagebox.showinfo(
+        "Login Successful",
+        f"Welcome {user['name']}!\n\n"
+        f"User ID: {user['user_id']}\n"
+        f"Role: {user['role']}"
+    )
+
+
+# ============================================================
+# Registration Window
+# ============================================================
+
+def open_registration():
+    registration_window = tk.Toplevel(window)
+
+    registration_window.title("CAPACITY CONNECT - Registration")
+    registration_window.geometry("450x500")
+    registration_window.resizable(False, False)
+
+    # --------------------------------------------------------
+    # Heading
+    # --------------------------------------------------------
+
+    title = tk.Label(
+        registration_window,
+        text="Create Your Account",
+        font=("Arial", 18, "bold")
+    )
+    title.pack(pady=(25, 5))
+
+    subtitle = tk.Label(
+        registration_window,
+        text="CAPACITY CONNECT",
+        font=("Arial", 10)
+    )
+    subtitle.pack(pady=(0, 20))
+
+    # --------------------------------------------------------
+    # Name
+    # --------------------------------------------------------
+
+    tk.Label(
+        registration_window,
+        text="Full Name",
+        font=("Arial", 11)
+    ).pack(anchor="w", padx=70)
+
+    name_entry = tk.Entry(
+        registration_window,
+        width=35,
+        font=("Arial", 11)
+    )
+    name_entry.pack(pady=(5, 15))
+
+    # --------------------------------------------------------
+    # Email
+    # --------------------------------------------------------
+
+    tk.Label(
+        registration_window,
+        text="Email",
+        font=("Arial", 11)
+    ).pack(anchor="w", padx=70)
+
+    reg_email_entry = tk.Entry(
+        registration_window,
+        width=35,
+        font=("Arial", 11)
+    )
+    reg_email_entry.pack(pady=(5, 15))
+
+    # --------------------------------------------------------
+    # Password
+    # --------------------------------------------------------
+
+    tk.Label(
+        registration_window,
+        text="Password",
+        font=("Arial", 11)
+    ).pack(anchor="w", padx=70)
+
+    reg_password_entry = tk.Entry(
+        registration_window,
+        width=35,
+        font=("Arial", 11),
+        show="*"
+    )
+    reg_password_entry.pack(pady=(5, 15))
+
+    # --------------------------------------------------------
+    # Role
+    # --------------------------------------------------------
+
+    tk.Label(
+        registration_window,
+        text="Select Account Type",
+        font=("Arial", 11)
+    ).pack(anchor="w", padx=70)
+
+    role_var = tk.StringVar()
+    role_var.set("Trainee")
+
+    role_menu = tk.OptionMenu(
+        registration_window,
+        role_var,
+        "Trainee",
+        "Trainer",
+        "Admin"
+    )
+
+    role_menu.config(
+        width=29,
+        font=("Arial", 10)
+    )
+
+    role_menu.pack(pady=(5, 20))
+
+    # --------------------------------------------------------
+    # Registration Function
+    # --------------------------------------------------------
+
+    def register():
+
+        name = name_entry.get().strip()
+        email = reg_email_entry.get().strip()
+        password = reg_password_entry.get()
+        role = role_var.get()
+
+        if name == "" or email == "" or password == "":
+            messagebox.showwarning(
+                "Missing Information",
+                "Please fill all the fields."
+            )
+            return
+
+        if email in users:
+            messagebox.showerror(
+                "Registration Failed",
+                "An account with this email already exists."
+            )
+            return
+
+        # Generate User ID
+        if role == "Trainee":
+            prefix = "TRN"
+        elif role == "Trainer":
+            prefix = "TRR"
+        else:
+            prefix = "ADM"
+
+        user_number = 1000 + len(users) + 1
+        user_id = prefix + str(user_number)
+
+        # Store user
+        users[email] = {
+            "name": name,
+            "password": password,
+            "role": role,
+            "user_id": user_id
+        }
+
+        messagebox.showinfo(
+            "Registration Successful",
+            f"Account created successfully!\n\n"
+            f"Name: {name}\n"
+            f"User ID: {user_id}\n"
+            f"Role: {role}"
+        )
+
+        registration_window.destroy()
+
+    # --------------------------------------------------------
+    # Register Button
+    # --------------------------------------------------------
+
+    tk.Button(
+        registration_window,
+        text="REGISTER",
+        width=20,
+        font=("Arial", 11, "bold"),
+        command=register
+    ).pack(pady=10)
+
+
+# ============================================================
+# Main Login Window
+# ============================================================
+
+window = tk.Tk()
+
+window.title("CAPACITY CONNECT - Login")
+window.geometry("450x500")
+window.resizable(False, False)
+
+
+# ============================================================
+# Heading
+# ============================================================
+
+tk.Label(
+    window,
+    text="CAPACITY CONNECT",
+    font=("Arial", 22, "bold")
+).pack(pady=(40, 5))
+
+tk.Label(
+    window,
+    text="Digital Capacity Building & Learning Portal",
+    font=("Arial", 9)
+).pack(pady=(0, 30))
+
+
+# ============================================================
+# Login Fields
+# ============================================================
+
+tk.Label(
+    window,
+    text="Email",
+    font=("Arial", 11)
+).pack(anchor="w", padx=70)
+
+email_entry = tk.Entry(
+    window,
+    width=35,
+    font=("Arial", 11)
+)
+email_entry.pack(pady=(5, 20))
+
+
+tk.Label(
+    window,
+    text="Password",
+    font=("Arial", 11)
+).pack(anchor="w", padx=70)
+
+password_entry = tk.Entry(
+    window,
+    width=35,
+    font=("Arial", 11),
+    show="*"
+)
+password_entry.pack(pady=(5, 25))
+
+
+# ============================================================
+# Login Button
+# ============================================================
+
+tk.Button(
+    window,
+    text="LOGIN",
+    width=20,
+    font=("Arial", 11, "bold"),
+    command=login
+).pack(pady=10)
+
+
+# ============================================================
+# Registration Option
+# ============================================================
+
+tk.Label(
+    window,
+    text="Don't have an account?",
+    font=("Arial", 9)
+).pack(pady=(25, 5))
+
+tk.Button(
+    window,
+    text="Register New Candidate",
+    width=25,
+    font=("Arial", 10),
+    command=open_registration
+).pack()
+
+
+# ============================================================
+# Footer
+# ============================================================
+
+tk.Label(
+    window,
+    text="SIH 2026 | Problem Statement 26075",
+    font=("Arial", 8)
+).pack(side="bottom", pady=15)
+
+
+# ============================================================
+# Start Application
+# ============================================================
+
+window.mainloop()
+
