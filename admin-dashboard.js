@@ -1,177 +1,92 @@
 // ============================================================
-// CAPACITY CONNECT
-// ADMIN DASHBOARD
+// CAPACITY CONNECT - ADMIN DASHBOARD
 // ============================================================
 
-
-// ============================================================
-// INITIAL DATA
-// ============================================================
-
-const defaultUsers = [
-
-    {
-        id: 1,
-        name: "Rahul Sharma",
-        email: "rahul@gmail.com",
-        role: "trainee",
-        status: "pending"
-    },
-
-    {
-        id: 2,
-        name: "Priya Singh",
-        email: "priya@gmail.com",
-        role: "trainer",
-        status: "approved"
-    },
-
-    {
-        id: 3,
-        name: "Aman Kumar",
-        email: "aman@gmail.com",
-        role: "trainee",
-        status: "approved"
-    }
-
-];
-
-
-const defaultCourses = [
-
-    {
-        id: 1,
-        name: "Web Development",
-        trainer: "Priya Singh",
-        duration: "8 Weeks",
-        status: "Published"
-    },
-
-    {
-        id: 2,
-        name: "Python Programming",
-        trainer: "Arjun Mehta",
-        duration: "6 Weeks",
-        status: "Published"
-    }
-
-];
-
-
-const defaultCertifications = [
-
-    {
-        trainee: "Aman Kumar",
-        course: "Web Development",
-        status: "Issued",
-        date: "20 Aug 2026"
-    },
-
-    {
-        trainee: "Rahul Sharma",
-        course: "Python Programming",
-        status: "Pending",
-        date: "-"
-    }
-
-];
-
-
-const defaultAnnouncements = [];
-
-const defaultAchievements = [];
+const API_URL = "http://127.0.0.1:8000";
 
 
 // ============================================================
-// INITIALIZE
+// CHECK ADMIN LOGIN
+// ============================================================
+
+const loggedInUser =
+    JSON.parse(
+        localStorage.getItem("capacityConnectUser")
+    );
+
+if (
+    !loggedInUser ||
+    loggedInUser.role !== "admin"
+) {
+    alert("Admin access required.");
+
+    window.location.href =
+        "../index.html";
+}
+
+
+// ============================================================
+// PAGE LOAD
 // ============================================================
 
 document.addEventListener(
     "DOMContentLoaded",
     function () {
 
-        initializeData();
+        console.log(
+            "Admin dashboard loaded."
+        );
 
-        loadAdmin();
+        // Load admin information
+        loadAdminInfo();
 
+        // Load users from database
         loadUsers();
-
-        loadRoles();
-
-        loadCourses();
-
-        loadTrainers();
-
-        loadTrainees();
-
-        loadCertifications();
-
-        loadAssessmentStats();
-
-        loadParticipation();
-
-        loadNotifications();
-
-        loadAchievements();
-
-        updateDashboardStats();
 
     }
 );
 
 
 // ============================================================
-// INITIALIZE LOCAL STORAGE
+// LOAD ADMIN INFORMATION
 // ============================================================
 
-function initializeData() {
+function loadAdminInfo() {
 
-    if (!localStorage.getItem("adminUsers")) {
+    if (!loggedInUser) {
+        return;
+    }
 
-        localStorage.setItem(
-            "adminUsers",
-            JSON.stringify(defaultUsers)
+    const adminName =
+        document.getElementById(
+            "adminName"
         );
+
+    const adminAvatar =
+        document.getElementById(
+            "adminAvatar"
+        );
+
+
+    if (adminName) {
+
+        adminName.textContent =
+            loggedInUser.name ||
+            "Administrator";
 
     }
 
 
-    if (!localStorage.getItem("adminCourses")) {
+    if (adminAvatar) {
 
-        localStorage.setItem(
-            "adminCourses",
-            JSON.stringify(defaultCourses)
-        );
+        const name =
+            loggedInUser.name ||
+            "Administrator";
 
-    }
-
-
-    if (!localStorage.getItem("adminCertifications")) {
-
-        localStorage.setItem(
-            "adminCertifications",
-            JSON.stringify(defaultCertifications)
-        );
-
-    }
-
-
-    if (!localStorage.getItem("adminAnnouncements")) {
-
-        localStorage.setItem(
-            "adminAnnouncements",
-            JSON.stringify(defaultAnnouncements)
-        );
-
-    }
-
-
-    if (!localStorage.getItem("adminAchievements")) {
-
-        localStorage.setItem(
-            "adminAchievements",
-            JSON.stringify(defaultAchievements)
-        );
+        adminAvatar.textContent =
+            name
+                .charAt(0)
+                .toUpperCase();
 
     }
 
@@ -179,88 +94,194 @@ function initializeData() {
 
 
 // ============================================================
-// ADMIN PROFILE
+// SIDEBAR SECTION NAVIGATION
 // ============================================================
 
-function loadAdmin() {
+function showSection(sectionId) {
 
-    const storedUser =
-        localStorage.getItem(
-            "capacityConnectUser"
+    console.log(
+        "Opening section:",
+        sectionId
+    );
+
+
+    // --------------------------------------------------------
+    // Get all dashboard sections
+    // --------------------------------------------------------
+
+    const sections =
+        document.querySelectorAll(
+            ".dashboard-section"
         );
 
 
-    if (!storedUser) {
+    // --------------------------------------------------------
+    // Hide all sections
+    // --------------------------------------------------------
+
+    sections.forEach(
+        function (section) {
+
+            section.classList.remove(
+                "active-section"
+            );
+
+        }
+    );
+
+
+    // --------------------------------------------------------
+    // Show selected section
+    // --------------------------------------------------------
+
+    const selectedSection =
+        document.getElementById(
+            sectionId
+        );
+
+
+    if (selectedSection) {
+
+        selectedSection.classList.add(
+            "active-section"
+        );
+
+    }
+    else {
+
+        console.error(
+            "Section not found:",
+            sectionId
+        );
 
         return;
 
     }
 
 
-    const user =
-        JSON.parse(storedUser);
+    // --------------------------------------------------------
+    // Update sidebar active button
+    // --------------------------------------------------------
+
+    const navItems =
+        document.querySelectorAll(
+            ".nav-item"
+        );
 
 
-    if (user.name) {
+    navItems.forEach(
+        function (button) {
 
-        document.getElementById(
-            "adminName"
-        ).innerText = user.name;
+            button.classList.remove(
+                "active"
+            );
 
-    }
+        }
+    );
 
-}
 
+    // Find the button that opened this section
+    navItems.forEach(
+        function (button) {
 
-// ============================================================
-// NAVIGATION
-// ============================================================
-
-function showSection(sectionId) {
-
-    document
-        .querySelectorAll(".dashboard-section")
-        .forEach(
-            function (section) {
-
-                section.classList.remove(
-                    "active-section"
+            const onclickValue =
+                button.getAttribute(
+                    "onclick"
                 );
 
-            }
-        );
 
+            if (
+                onclickValue &&
+                onclickValue.includes(
+                    `'${sectionId}'`
+                )
+            ) {
 
-    const section =
-        document.getElementById(sectionId);
-
-
-    if (section) {
-
-        section.classList.add(
-            "active-section"
-        );
-
-    }
-
-
-    document
-        .querySelectorAll(".nav-item")
-        .forEach(
-            function (button) {
-
-                button.classList.remove(
+                button.classList.add(
                     "active"
                 );
 
             }
+
+        }
+    );
+
+}
+
+
+// ============================================================
+// LOAD ALL USERS
+// ============================================================
+
+async function loadUsers() {
+
+    try {
+
+        console.log(
+            "Loading users from:",
+            `${API_URL}/api/admin/users`
         );
 
 
-    if (event && event.target) {
+        const response =
+            await fetch(
+                `${API_URL}/api/admin/users`
+            );
 
-        event.target.classList.add(
-            "active"
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.detail ||
+                "Unable to load users."
+            );
+
+        }
+
+
+        console.log(
+            "Users received:",
+            data.users
+        );
+
+
+        displayUsers(
+            data.users
+        );
+
+
+        updateStatistics(
+            data.users
+        );
+
+
+        // Also populate trainers and trainees
+        displayTrainers(
+            data.users
+        );
+
+        displayTrainees(
+            data.users
+        );
+
+    }
+
+
+    catch (error) {
+
+        console.error(
+            "Load users error:",
+            error
+        );
+
+
+        alert(
+            "Unable to load users.\n\n" +
+            "Make sure the FastAPI backend is running."
         );
 
     }
@@ -269,565 +290,538 @@ function showSection(sectionId) {
 
 
 // ============================================================
-// DASHBOARD STATISTICS
+// DISPLAY USERS
 // ============================================================
 
-function updateDashboardStats() {
+function displayUsers(users) {
 
-    const users =
-        getUsers();
+    console.log(
+        "Displaying users:",
+        users
+    );
 
 
-    const courses =
-        getCourses();
+    const tableBody =
+        document.getElementById(
+            "usersTableBody"
+        );
+
+
+    if (!tableBody) {
+
+        console.warn(
+            "usersTableBody not found."
+        );
+
+        return;
+
+    }
+
+
+    tableBody.innerHTML = "";
+
+
+    if (
+        !users ||
+        users.length === 0
+    ) {
+
+        tableBody.innerHTML = `
+
+            <tr>
+
+                <td
+                    colspan="6"
+                    style="text-align:center;"
+                >
+                    No users found.
+                </td>
+
+            </tr>
+
+        `;
+
+        return;
+
+    }
+
+
+    users.forEach(
+        function (user) {
+
+            const row =
+                document.createElement(
+                    "tr"
+                );
+
+
+            row.innerHTML = `
+
+                <td>
+                    ${escapeHTML(user.user_id)}
+                </td>
+
+                <td>
+                    ${escapeHTML(user.name)}
+                </td>
+
+                <td>
+                    ${escapeHTML(user.email)}
+                </td>
+
+                <td>
+                    ${escapeHTML(user.role)}
+                </td>
+
+                <td>
+                    ${escapeHTML(user.status)}
+                </td>
+
+                <td>
+
+                    <button
+                        onclick="approveUser('${user.user_id}')"
+                    >
+                        Approve
+                    </button>
+
+                    <button
+                        onclick="rejectUser('${user.user_id}')"
+                    >
+                        Reject
+                    </button>
+
+                    <button
+                        onclick="changeRole('${user.user_id}')"
+                    >
+                        Change Role
+                    </button>
+
+                </td>
+
+            `;
+
+
+            tableBody.appendChild(
+                row
+            );
+
+        }
+    );
+
+}
+
+
+// ============================================================
+// SEARCH USERS
+// ============================================================
+
+function searchUsers() {
+
+    const searchInput =
+        document.getElementById(
+            "userSearch"
+        );
+
+
+    if (!searchInput) {
+        return;
+    }
+
+
+    const searchText =
+        searchInput.value
+            .toLowerCase()
+            .trim();
+
+
+    const rows =
+        document.querySelectorAll(
+            "#usersTableBody tr"
+        );
+
+
+    rows.forEach(
+        function (row) {
+
+            const rowText =
+                row.textContent
+                    .toLowerCase();
+
+
+            if (
+                rowText.includes(
+                    searchText
+                )
+            ) {
+
+                row.style.display =
+                    "";
+
+            }
+            else {
+
+                row.style.display =
+                    "none";
+
+            }
+
+        }
+    );
+
+}
+
+
+// ============================================================
+// APPROVE USER
+// ============================================================
+
+async function approveUser(userId) {
+
+    if (
+        !confirm(
+            "Approve this user?"
+        )
+    ) {
+
+        return;
+
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+                `${API_URL}/api/admin/users/${userId}/approve`,
+                {
+                    method: "PUT"
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.detail ||
+                "Unable to approve user."
+            );
+
+        }
+
+
+        alert(
+            "User approved successfully."
+        );
+
+
+        await loadUsers();
+
+    }
+
+
+    catch (error) {
+
+        console.error(
+            "Approve error:",
+            error
+        );
+
+
+        alert(
+            error.message
+        );
+
+    }
+
+}
+
+
+// ============================================================
+// REJECT USER
+// ============================================================
+
+async function rejectUser(userId) {
+
+    if (
+        !confirm(
+            "Reject this user?"
+        )
+    ) {
+
+        return;
+
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+                `${API_URL}/api/admin/users/${userId}/reject`,
+                {
+                    method: "PUT"
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.detail ||
+                "Unable to reject user."
+            );
+
+        }
+
+
+        alert(
+            "User rejected successfully."
+        );
+
+
+        await loadUsers();
+
+    }
+
+
+    catch (error) {
+
+        console.error(
+            "Reject error:",
+            error
+        );
+
+
+        alert(
+            error.message
+        );
+
+    }
+
+}
+
+
+// ============================================================
+// CHANGE ROLE
+// ============================================================
+
+async function changeRole(userId) {
+
+    const newRole =
+        prompt(
+            "Enter new role:\n\n" +
+            "trainee\n" +
+            "trainer\n" +
+            "admin"
+        );
+
+
+    if (!newRole) {
+
+        return;
+
+    }
+
+
+    const role =
+        newRole
+            .toLowerCase()
+            .trim();
+
+
+    if (
+        ![
+            "trainee",
+            "trainer",
+            "admin"
+        ].includes(role)
+    ) {
+
+        alert(
+            "Invalid role.\n\n" +
+            "Use trainee, trainer or admin."
+        );
+
+        return;
+
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+                `${API_URL}/api/admin/users/${userId}/role?role=${encodeURIComponent(role)}`,
+                {
+                    method: "PUT"
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.detail ||
+                "Unable to change role."
+            );
+
+        }
+
+
+        alert(
+            "User role updated successfully."
+        );
+
+
+        await loadUsers();
+
+    }
+
+
+    catch (error) {
+
+        console.error(
+            "Change role error:",
+            error
+        );
+
+
+        alert(
+            error.message
+        );
+
+    }
+
+}
+
+
+// ============================================================
+// STATISTICS
+// ============================================================
+
+function updateStatistics(users) {
+
+    const totalUsers =
+        users.length;
+
+
+    const trainees =
+        users.filter(
+            user =>
+                user.role === "trainee"
+        ).length;
+
+
+    const trainers =
+        users.filter(
+            user =>
+                user.role === "trainer"
+        ).length;
 
 
     const pending =
         users.filter(
             user =>
                 user.status === "pending"
-        );
+        ).length;
 
 
-    const trainers =
+    const approved =
         users.filter(
             user =>
-                user.role === "trainer"
-        );
-
-
-    const trainees =
-        users.filter(
-            user =>
-                user.role === "trainee"
-        );
-
-
-    document.getElementById(
-        "totalUsers"
-    ).innerText = users.length;
-
-
-    document.getElementById(
-        "pendingUsers"
-    ).innerText = pending.length;
-
-
-    document.getElementById(
-        "totalTrainers"
-    ).innerText = trainers.length;
-
-
-    document.getElementById(
-        "totalTrainees"
-    ).innerText = trainees.length;
-
-
-    const totalCourses =
-        document.getElementById(
-            "totalCourses"
-        );
-
-
-    if (totalCourses) {
-
-        totalCourses.innerText =
-            courses.length;
-
-    }
-
-}
-
-
-// ============================================================
-// USER MANAGEMENT
-// ============================================================
-
-function getUsers() {
-
-    return JSON.parse(
-        localStorage.getItem(
-            "adminUsers"
-        ) || "[]"
-    );
-
-}
-
-
-function saveUsers(users) {
-
-    localStorage.setItem(
-        "adminUsers",
-        JSON.stringify(users)
-    );
-
-}
-
-
-function loadUsers() {
-
-    const users =
-        getUsers();
-
-
-    const table =
-        document.getElementById(
-            "usersTable"
-        );
-
-
-    if (!table) return;
-
-
-    table.innerHTML = "";
-
-
-    users.forEach(
-        function (user) {
-
-            const statusClass =
                 user.status === "approved"
-                    ? "badge-approved"
-                    : "badge-pending";
+        ).length;
 
 
-            let actionButtons = "";
-
-
-            if (user.status === "pending") {
-
-                actionButtons = `
-
-                    <button
-                        class="success-btn"
-                        onclick="approveUser(${user.id})"
-                    >
-                        Approve
-                    </button>
-
-                `;
-
-            }
-
-
-            table.innerHTML += `
-
-                <tr>
-
-                    <td>${user.name}</td>
-
-                    <td>${user.email}</td>
-
-                    <td>${user.role}</td>
-
-                    <td>
-
-                        <span
-                            class="badge ${statusClass}"
-                        >
-                            ${user.status}
-                        </span>
-
-                    </td>
-
-                    <td>
-
-                        ${actionButtons}
-
-                        <button
-                            class="danger-btn"
-                            onclick="deleteUser(${user.id})"
-                        >
-                            Delete
-                        </button>
-
-                    </td>
-
-                </tr>
-
-            `;
-
-        }
-    );
-
-}
-
-
-function approveUser(id) {
-
-    const users =
-        getUsers();
-
-
-    const user =
-        users.find(
-            u => u.id === id
-        );
-
-
-    if (!user) return;
-
-
-    user.status = "approved";
-
-
-    saveUsers(users);
-
-
-    loadUsers();
-
-    loadTrainers();
-
-    loadTrainees();
-
-    updateDashboardStats();
-
-
-    alert(
-        user.name +
-        " has been approved."
-    );
-
-}
-
-
-function deleteUser(id) {
-
-    const users =
-        getUsers();
-
-
-    const updatedUsers =
+    const rejected =
         users.filter(
             user =>
-                user.id !== id
-        );
-
-
-    saveUsers(updatedUsers);
-
-
-    loadUsers();
-
-    loadTrainers();
-
-    loadTrainees();
-
-    updateDashboardStats();
-
-}
-
-
-// ============================================================
-// ROLE MANAGEMENT
-// ============================================================
-
-function loadRoles() {
-
-    const users =
-        getUsers();
-
-
-    const table =
-        document.getElementById(
-            "rolesTable"
-        );
-
-
-    if (!table) return;
-
-
-    table.innerHTML = "";
-
-
-    users.forEach(
-        function (user) {
-
-            table.innerHTML += `
-
-                <tr>
-
-                    <td>
-                        ${user.name}
-                    </td>
-
-                    <td>
-                        ${user.email}
-                    </td>
-
-                    <td>
-
-                        <select
-                            onchange="changeRole(
-                                ${user.id},
-                                this.value
-                            )"
-                        >
-
-                            <option
-                                value="trainee"
-                                ${user.role === "trainee"
-                                    ? "selected"
-                                    : ""}
-                            >
-                                Trainee
-                            </option>
-
-                            <option
-                                value="trainer"
-                                ${user.role === "trainer"
-                                    ? "selected"
-                                    : ""}
-                            >
-                                Trainer
-                            </option>
-
-                            <option
-                                value="admin"
-                                ${user.role === "admin"
-                                    ? "selected"
-                                    : ""}
-                            >
-                                Admin
-                            </option>
-
-                        </select>
-
-                    </td>
-
-                </tr>
-
-            `;
-
-        }
-    );
-
-}
-
-
-function changeRole(id, newRole) {
-
-    const users =
-        getUsers();
-
-
-    const user =
-        users.find(
-            u => u.id === id
-        );
-
-
-    if (!user) return;
-
-
-    user.role = newRole;
-
-
-    saveUsers(users);
-
-
-    loadUsers();
-
-    loadRoles();
-
-    loadTrainers();
-
-    loadTrainees();
-
-    updateDashboardStats();
-
-
-    alert(
-        "Role updated successfully."
-    );
-
-}
-
-
-// ============================================================
-// COURSE MANAGEMENT
-// ============================================================
-
-function getCourses() {
-
-    return JSON.parse(
-        localStorage.getItem(
-            "adminCourses"
-        ) || "[]"
-    );
-
-}
-
-
-function saveCourses(courses) {
-
-    localStorage.setItem(
-        "adminCourses",
-        JSON.stringify(courses)
-    );
-
-}
-
-
-function loadCourses() {
-
-    const courses =
-        getCourses();
-
-
-    const container =
-        document.getElementById(
-            "courseList"
-        );
-
-
-    if (!container) return;
-
-
-    container.innerHTML = "";
-
-
-    courses.forEach(
-        function (course) {
-
-            container.innerHTML += `
-
-                <div class="course-card">
-
-                    <h3>
-                        ${course.name}
-                    </h3>
-
-                    <p>
-                        Trainer:
-                        ${course.trainer}
-                    </p>
-
-                    <p>
-                        Duration:
-                        ${course.duration}
-                    </p>
-
-                    <span class="badge badge-approved">
-                        ${course.status}
-                    </span>
-
-                    <br><br>
-
-                    <button
-                        class="danger-btn"
-                        onclick="deleteCourse(${course.id})"
-                    >
-                        Delete
-                    </button>
-
-                </div>
-
-            `;
-
+                user.status === "rejected"
+        ).length;
+
+
+    console.log(
+        "Statistics:",
+        {
+            totalUsers,
+            trainees,
+            trainers,
+            pending,
+            approved,
+            rejected
         }
     );
 
 
-    if (courses.length === 0) {
+    setText(
+        "totalUsers",
+        totalUsers
+    );
 
-        container.innerHTML =
-            '<p class="empty">No courses available.</p>';
 
+    setText(
+        "totalTrainees",
+        trainees
+    );
+
+
+    setText(
+        "totalTrainers",
+        trainers
+    );
+
+
+    setText(
+        "pendingUsers",
+        pending
+    );
+
+
+    setText(
+        "approvedUsers",
+        approved
+    );
+
+
+    setText(
+        "rejectedUsers",
+        rejected
+    );
+
+}
+
+
+// ============================================================
+// DISPLAY TRAINERS
+// ============================================================
+
+function displayTrainers(users) {
+
+    const tableBody =
+        document.getElementById(
+            "trainersTable"
+        );
+
+
+    if (!tableBody) {
+        return;
     }
 
-}
 
-
-function createCourse(event) {
-
-    event.preventDefault();
-
-
-    const courses =
-        getCourses();
-
-
-    const course = {
-
-        id: Date.now(),
-
-        name:
-            document.getElementById(
-                "courseName"
-            ).value,
-
-        trainer:
-            document.getElementById(
-                "courseTrainer"
-            ).value,
-
-        duration:
-            document.getElementById(
-                "courseDuration"
-            ).value,
-
-        status:
-            "Published"
-
-    };
-
-
-    courses.push(course);
-
-
-    saveCourses(courses);
-
-
-    event.target.reset();
-
-
-    closeCourseModal();
-
-
-    loadCourses();
-
-    updateDashboardStats();
-
-
-    alert(
-        "Course created successfully."
-    );
-
-}
-
-
-function deleteCourse(id) {
-
-    const courses =
-        getCourses();
-
-
-    const updated =
-        courses.filter(
-            course =>
-                course.id !== id
-        );
-
-
-    saveCourses(updated);
-
-
-    loadCourses();
-
-    updateDashboardStats();
-
-}
-
-
-// ============================================================
-// TRAINER MONITORING
-// ============================================================
-
-function loadTrainers() {
-
-    const users =
-        getUsers();
+    tableBody.innerHTML = "";
 
 
     const trainers =
@@ -835,58 +829,45 @@ function loadTrainers() {
             user =>
                 user.role === "trainer"
         );
-
-
-    const table =
-        document.getElementById(
-            "trainerTable"
-        );
-
-
-    if (!table) return;
-
-
-    table.innerHTML = "";
 
 
     trainers.forEach(
-        function (trainer) {
+        function (user) {
 
-            table.innerHTML += `
+            const row =
+                document.createElement(
+                    "tr"
+                );
 
-                <tr>
 
-                    <td>
-                        ${trainer.name}
-                    </td>
+            row.innerHTML = `
 
-                    <td>
-                        ${trainer.email}
-                    </td>
+                <td>
+                    ${escapeHTML(user.name)}
+                </td>
 
-                    <td>
-                        ${trainer.status}
-                    </td>
+                <td>
+                    ${escapeHTML(user.email)}
+                </td>
 
-                    <td>
-                        ${Math.floor(
-                            Math.random() * 6
-                        ) + 1}
-                    </td>
+                <td>
+                    ${escapeHTML(user.status)}
+                </td>
 
-                    <td>
-
-                        <span
-                            class="badge badge-active"
-                        >
-                            Active
-                        </span>
-
-                    </td>
-
-                </tr>
+                <td>
+                    <button
+                        onclick="changeRole('${user.user_id}')"
+                    >
+                        Change Role
+                    </button>
+                </td>
 
             `;
+
+
+            tableBody.appendChild(
+                row
+            );
 
         }
     );
@@ -895,13 +876,23 @@ function loadTrainers() {
 
 
 // ============================================================
-// TRAINEE MONITORING
+// DISPLAY TRAINEES
 // ============================================================
 
-function loadTrainees() {
+function displayTrainees(users) {
 
-    const users =
-        getUsers();
+    const tableBody =
+        document.getElementById(
+            "traineesTable"
+        );
+
+
+    if (!tableBody) {
+        return;
+    }
+
+
+    tableBody.innerHTML = "";
 
 
     const trainees =
@@ -911,52 +902,43 @@ function loadTrainees() {
         );
 
 
-    const table =
-        document.getElementById(
-            "traineeTable"
-        );
-
-
-    if (!table) return;
-
-
-    table.innerHTML = "";
-
-
     trainees.forEach(
-        function (trainee) {
+        function (user) {
 
-            table.innerHTML += `
+            const row =
+                document.createElement(
+                    "tr"
+                );
 
-                <tr>
 
-                    <td>
-                        ${trainee.name}
-                    </td>
+            row.innerHTML = `
 
-                    <td>
-                        ${trainee.email}
-                    </td>
+                <td>
+                    ${escapeHTML(user.name)}
+                </td>
 
-                    <td>
-                        ${trainee.status}
-                    </td>
+                <td>
+                    ${escapeHTML(user.email)}
+                </td>
 
-                    <td>
-                        ${Math.floor(
-                            Math.random() * 30
-                        ) + 70}%
-                    </td>
+                <td>
+                    ${escapeHTML(user.status)}
+                </td>
 
-                    <td>
-                        ${Math.floor(
-                            Math.random() * 20
-                        ) + 1}
-                    </td>
-
-                </tr>
+                <td>
+                    <button
+                        onclick="changeRole('${user.user_id}')"
+                    >
+                        Change Role
+                    </button>
+                </td>
 
             `;
+
+
+            tableBody.appendChild(
+                row
+            );
 
         }
     );
@@ -965,130 +947,24 @@ function loadTrainees() {
 
 
 // ============================================================
-// CERTIFICATIONS
+// SAFE TEXT UPDATE
 // ============================================================
 
-function loadCertifications() {
+function setText(
+    elementId,
+    value
+) {
 
-    const certifications =
-        JSON.parse(
-            localStorage.getItem(
-                "adminCertifications"
-            ) || "[]"
-        );
-
-
-    const table =
+    const element =
         document.getElementById(
-            "certificationTable"
+            elementId
         );
 
 
-    if (!table) return;
+    if (element) {
 
-
-    table.innerHTML = "";
-
-
-    certifications.forEach(
-        function (certificate) {
-
-            const statusClass =
-                certificate.status === "Issued"
-                    ? "badge-approved"
-                    : "badge-pending";
-
-
-            table.innerHTML += `
-
-                <tr>
-
-                    <td>
-                        ${certificate.trainee}
-                    </td>
-
-                    <td>
-                        ${certificate.course}
-                    </td>
-
-                    <td>
-
-                        <span
-                            class="badge ${statusClass}"
-                        >
-                            ${certificate.status}
-                        </span>
-
-                    </td>
-
-                    <td>
-                        ${certificate.date}
-                    </td>
-
-                </tr>
-
-            `;
-
-        }
-    );
-
-}
-
-
-// ============================================================
-// ASSESSMENT STATISTICS
-// ============================================================
-
-function loadAssessmentStats() {
-
-    const total =
-        document.getElementById(
-            "assessmentTotal"
-        );
-
-
-    const passed =
-        document.getElementById(
-            "assessmentPassed"
-        );
-
-
-    const failed =
-        document.getElementById(
-            "assessmentFailed"
-        );
-
-
-    const average =
-        document.getElementById(
-            "assessmentAverage"
-        );
-
-
-    if (total) {
-
-        total.innerText = "48";
-
-    }
-
-
-    if (passed) {
-
-        passed.innerText = "39";
-
-    }
-
-
-    if (failed) {
-
-        failed.innerText = "9";
-
-    }
-
-
-    if (average) {
-
-        average.innerText = "81%";
+        element.textContent =
+            value;
 
     }
 
@@ -1096,348 +972,17 @@ function loadAssessmentStats() {
 
 
 // ============================================================
-// PARTICIPATION DASHBOARD
+// REFRESH USERS
 // ============================================================
 
-function loadParticipation() {
+function refreshUsers() {
 
-    const attendance =
-        document.getElementById(
-            "attendanceRate"
-        );
-
-
-    const active =
-        document.getElementById(
-            "activeLearners"
-        );
-
-
-    const completed =
-        document.getElementById(
-            "completedCourses"
-        );
-
-
-    if (attendance) {
-
-        attendance.innerText =
-            "87%";
-
-    }
-
-
-    if (active) {
-
-        active.innerText =
-            "126";
-
-    }
-
-
-    if (completed) {
-
-        completed.innerText =
-            "34";
-
-    }
-
-}
-
-
-// ============================================================
-// NOTIFICATIONS
-// ============================================================
-
-function loadNotifications() {
-
-    const announcements =
-        JSON.parse(
-            localStorage.getItem(
-                "adminAnnouncements"
-            ) || "[]"
-        );
-
-
-    const container =
-        document.getElementById(
-            "notificationList"
-        );
-
-
-    if (!container) return;
-
-
-    container.innerHTML = "";
-
-
-    announcements.forEach(
-        function (announcement) {
-
-            container.innerHTML += `
-
-                <div
-                    class="notification-card"
-                >
-
-                    <h3>
-                        ${announcement.title}
-                    </h3>
-
-                    <p>
-                        ${announcement.message}
-                    </p>
-
-                </div>
-
-            `;
-
-        }
+    console.log(
+        "Refreshing admin dashboard..."
     );
 
 
-    if (announcements.length === 0) {
-
-        container.innerHTML =
-            '<p class="empty">No announcements yet.</p>';
-
-    }
-
-}
-
-
-function createAnnouncement(event) {
-
-    event.preventDefault();
-
-
-    const announcements =
-        JSON.parse(
-            localStorage.getItem(
-                "adminAnnouncements"
-            ) || "[]"
-        );
-
-
-    announcements.unshift({
-
-        id: Date.now(),
-
-        title:
-            document.getElementById(
-                "announcementTitle"
-            ).value,
-
-        message:
-            document.getElementById(
-                "announcementMessage"
-            ).value
-
-    });
-
-
-    localStorage.setItem(
-        "adminAnnouncements",
-        JSON.stringify(
-            announcements
-        )
-    );
-
-
-    event.target.reset();
-
-
-    closeAnnouncementModal();
-
-
-    loadNotifications();
-
-
-    alert(
-        "Announcement published."
-    );
-
-}
-
-
-// ============================================================
-// ACHIEVEMENTS
-// ============================================================
-
-function loadAchievements() {
-
-    const achievements =
-        JSON.parse(
-            localStorage.getItem(
-                "adminAchievements"
-            ) || "[]"
-        );
-
-
-    const container =
-        document.getElementById(
-            "achievementList"
-        );
-
-
-    if (!container) return;
-
-
-    container.innerHTML = "";
-
-
-    achievements.forEach(
-        function (achievement) {
-
-            container.innerHTML += `
-
-                <div
-                    class="achievement-card"
-                >
-
-                    <h3>
-                        ${achievement.title}
-                    </h3>
-
-                    <p>
-                        ${achievement.description}
-                    </p>
-
-                    <br>
-
-                    <strong>
-                        ${achievement.date}
-                    </strong>
-
-                </div>
-
-            `;
-
-        }
-    );
-
-
-    if (achievements.length === 0) {
-
-        container.innerHTML =
-            '<p class="empty">No achievements published yet.</p>';
-
-    }
-
-}
-
-
-function publishAchievement(event) {
-
-    event.preventDefault();
-
-
-    const achievements =
-        JSON.parse(
-            localStorage.getItem(
-                "adminAchievements"
-            ) || "[]"
-        );
-
-
-    achievements.unshift({
-
-        id: Date.now(),
-
-        title:
-            document.getElementById(
-                "achievementTitle"
-            ).value,
-
-        description:
-            document.getElementById(
-                "achievementDescription"
-            ).value,
-
-        date:
-            new Date().toLocaleDateString()
-
-    });
-
-
-    localStorage.setItem(
-        "adminAchievements",
-        JSON.stringify(
-            achievements
-        )
-    );
-
-
-    event.target.reset();
-
-
-    closeAchievementModal();
-
-
-    loadAchievements();
-
-
-    alert(
-        "Achievement published."
-    );
-
-}
-
-
-// ============================================================
-// MODALS
-// ============================================================
-
-function openCourseModal() {
-
-    document.getElementById(
-        "courseModal"
-    ).style.display = "flex";
-
-}
-
-
-function closeCourseModal() {
-
-    document.getElementById(
-        "courseModal"
-    ).style.display = "none";
-
-}
-
-
-function openAnnouncementModal() {
-
-    document.getElementById(
-        "announcementModal"
-    ).style.display = "flex";
-
-}
-
-
-function closeAnnouncementModal() {
-
-    document.getElementById(
-        "announcementModal"
-    ).style.display = "none";
-
-}
-
-
-function openAchievementModal() {
-
-    document.getElementById(
-        "achievementModal"
-    ).style.display = "flex";
-
-}
-
-
-function closeAchievementModal() {
-
-    document.getElementById(
-        "achievementModal"
-    ).style.display = "none";
+    loadUsers();
 
 }
 
@@ -1454,6 +999,47 @@ function logout() {
 
 
     window.location.href =
-        "index.html";
+        "../index.html";
+
+}
+
+
+// ============================================================
+// SAFE HTML OUTPUT
+// ============================================================
+
+function escapeHTML(value) {
+
+    if (
+        value === null ||
+        value === undefined
+    ) {
+
+        return "";
+
+    }
+
+
+    return String(value)
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+        .replace(
+            /</g,
+            "&lt;"
+        )
+        .replace(
+            />/g,
+            "&gt;"
+        )
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+        .replace(
+            /'/g,
+            "&#039;"
+        );
 
 }
