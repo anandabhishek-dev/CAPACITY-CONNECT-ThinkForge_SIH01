@@ -694,4 +694,146 @@ a:focus-visible {
     .role small {
         font-size: 8px;
     }
+}/* ========================================= */
+/* LOGIN ROLE SELECTION */
+/* ========================================= */
+
+.role-title {
+    display: block;
+    margin-top: 25px;
+    margin-bottom: 5px;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.role-subtitle {
+    margin: 0 0 12px 0;
+    color: #77726b;
+    font-size: 12px;
+}
+
+
+/* Two role buttons */
+
+.login-roles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 5px;
+}
+
+
+/* Role button */
+
+.login-role {
+    box-sizing: border-box;
+
+    width: 100%;
+    min-height: 72px;
+
+    padding: 12px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    border: 1px solid #302e2a;
+    border-radius: 10px;
+
+    background: #0b0b0a;
+
+    color: #ffffff;
+
+    cursor: pointer;
+
+    text-align: left;
+
+    font-family: inherit;
+
+    transition: all 0.2s ease;
+}
+
+
+/* Hover */
+
+.login-role:hover {
+    border-color: #ff9d00;
+    background: #15120e;
+}
+
+
+/* Selected */
+
+.login-role.active {
+    border: 1px solid #ff9d00;
+
+    background: rgba(255, 157, 0, 0.10);
+
+    box-shadow:
+        0 0 12px rgba(255, 157, 0, 0.08);
+}
+
+
+/* Icon */
+
+.login-role-icon {
+    width: 38px;
+    height: 38px;
+
+    min-width: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 8px;
+
+    background: #21180b;
+
+    font-size: 18px;
+}
+
+
+/* Text */
+
+.login-role-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.login-role-content strong {
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.login-role-content small {
+    color: #77726b;
+    font-size: 11px;
+}
+
+
+/* Error */
+
+.role-error {
+    min-height: 18px;
+
+    margin: 4px 0 8px;
+
+    color: #ff6b3d;
+
+    font-size: 12px;
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .login-roles {
+        grid-template-columns: 1fr;
+    }
+
 }
