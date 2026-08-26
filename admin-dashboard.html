@@ -14,7 +14,7 @@
 
     <link
         rel="stylesheet"
-        href="admin-dashboard.css"
+        href="admin.css"
     >
 
 </head>
@@ -47,14 +47,12 @@
             Dashboard
         </button>
 
-
         <button
             class="nav-item"
             onclick="showSection('users')"
         >
             User Management
         </button>
-
 
         <button
             class="nav-item"
@@ -63,14 +61,12 @@
             Role Management
         </button>
 
-
         <button
             class="nav-item"
             onclick="showSection('courses')"
         >
             Course Management
         </button>
-
 
         <button
             class="nav-item"
@@ -79,14 +75,12 @@
             Trainers
         </button>
 
-
         <button
             class="nav-item"
             onclick="showSection('trainees')"
         >
             Trainees
         </button>
-
 
         <button
             class="nav-item"
@@ -95,14 +89,12 @@
             Certifications
         </button>
 
-
         <button
             class="nav-item"
             onclick="showSection('assessments')"
         >
             Assessment Statistics
         </button>
-
 
         <button
             class="nav-item"
@@ -111,14 +103,12 @@
             Participation
         </button>
 
-
         <button
             class="nav-item"
             onclick="showSection('notifications')"
         >
             Notifications
         </button>
-
 
         <button
             class="nav-item"
@@ -148,82 +138,795 @@
 <main class="main-content">
 
 
-<header class="topbar">
+    <!-- =====================================================
+         TOPBAR
+    ===================================================== -->
 
-    <div>
-
-        <h1>Admin Dashboard</h1>
-
-        <p>
-            Manage users, courses, learning activities and platform operations.
-        </p>
-
-    </div>
-
-
-    <div class="admin-info">
-
-        <div class="avatar">
-            A
-        </div>
+    <header class="topbar">
 
         <div>
 
-            <strong id="adminName">
-                Administrator
-            </strong>
+            <h1>
+                Admin Dashboard
+            </h1>
 
-            <small>
-                Admin
-            </small>
+            <p>
+                Manage users, courses, learning activities
+                and platform operations.
+            </p>
 
         </div>
 
-    </div>
 
-</header>
+        <div class="admin-info">
+
+            <div
+                class="avatar"
+                id="adminAvatar"
+            >
+                A
+            </div>
+
+            <div>
+
+                <strong id="adminName">
+                    Administrator
+                </strong>
+
+                <small>
+                    Admin
+                </small>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         OVERVIEW
+    ===================================================== -->
+
+    <section
+        id="overview"
+        class="dashboard-section active-section"
+    >
+
+        <h2>
+            Platform Overview
+        </h2>
+
+
+        <div class="stats-grid">
+
+
+            <div class="stat-card">
+
+                <h3 id="totalUsers">
+                    0
+                </h3>
+
+                <p>
+                    Total Users
+                </p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3 id="pendingUsers">
+                    0
+                </h3>
+
+                <p>
+                    Pending Approvals
+                </p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3 id="totalTrainers">
+                    0
+                </h3>
+
+                <p>
+                    Trainers
+                </p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3 id="totalTrainees">
+                    0
+                </h3>
+
+                <p>
+                    Trainees
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-grid">
+
+            <div class="card">
+
+                <h2>
+                    Recent Activity
+                </h2>
+
+                <div id="recentActivity">
+
+                    <p class="empty">
+                        No recent activity.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <h2>
+                    Notifications
+                </h2>
+
+                <div id="overviewNotifications">
+
+                    <p class="empty">
+                        No notifications.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         USER MANAGEMENT
+    ===================================================== -->
+
+    <section
+        id="users"
+        class="dashboard-section"
+    >
+
+        <div class="section-header">
+
+            <h2>
+                User Management
+            </h2>
+
+            <!-- =================================================
+                 REFRESH USERS
+            ================================================= -->
+
+            <button
+                class="primary-btn"
+                onclick="refreshUsers()"
+            >
+                Refresh Users
+            </button>
+
+        </div>
+
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="userSearch"
+                placeholder="Search users..."
+                oninput="searchUsers()"
+            >
+
+        </div>
+
+
+        <div class="card table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            User ID
+                        </th>
+
+                        <th>
+                            Name
+                        </th>
+
+                        <th>
+                            Email
+                        </th>
+
+                        <th>
+                            Role
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                        <th>
+                            Action
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <!-- =================================================
+                     IMPORTANT:
+                     admin.js uses usersTableBody
+                ================================================= -->
+
+                <tbody id="usersTableBody">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         ROLE MANAGEMENT
+    ===================================================== -->
+
+    <section
+        id="roles"
+        class="dashboard-section"
+    >
+
+        <h2>
+            Role Management
+        </h2>
+
+
+        <div class="dashboard-grid">
+
+
+            <div class="card">
+
+                <h3>
+                    Trainee
+                </h3>
+
+                <p>
+                    Can access assigned courses,
+                    resources, assessments and progress.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>
+                    Trainer
+                </h3>
+
+                <p>
+                    Can create courses, assessments,
+                    learning resources and monitor trainees.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>
+                    Admin
+                </h3>
+
+                <p>
+                    Can manage users, roles, courses
+                    and platform operations.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         COURSE MANAGEMENT
+    ===================================================== -->
+
+    <section
+        id="courses"
+        class="dashboard-section"
+    >
+
+        <div class="section-header">
+
+            <h2>
+                Course Management
+            </h2>
+
+        </div>
+
+
+        <div
+            id="adminCourseList"
+            class="course-grid"
+        >
+
+            <p class="empty">
+                No courses available.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         TRAINERS
+    ===================================================== -->
+
+    <section
+        id="trainers"
+        class="dashboard-section"
+    >
+
+        <h2>
+            Trainers
+        </h2>
+
+
+        <div class="card table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Name
+                        </th>
+
+                        <th>
+                            Email
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                        <th>
+                            Action
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="trainersTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         TRAINEES
+    ===================================================== -->
+
+    <section
+        id="trainees"
+        class="dashboard-section"
+    >
+
+        <h2>
+            Trainees
+        </h2>
+
+
+        <div class="card table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Name
+                        </th>
+
+                        <th>
+                            Email
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                        <th>
+                            Action
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="traineesTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         CERTIFICATIONS
+    ===================================================== -->
+
+    <section
+        id="certifications"
+        class="dashboard-section"
+    >
+
+        <h2>
+            Certifications
+        </h2>
+
+
+        <div
+            id="certificationList"
+            class="achievement-grid"
+        >
+
+            <div class="achievement-card">
+
+                <h3>
+                    Course Completion
+                </h3>
+
+                <p>
+                    Certifications issued after
+                    successful course completion.
+                </p>
+
+            </div>
+
+
+            <div class="achievement-card">
+
+                <h3>
+                    Assessment Excellence
+                </h3>
+
+                <p>
+                    Recognition for outstanding
+                    assessment performance.
+                </p>
+
+            </div>
+
+
+            <div class="achievement-card">
+
+                <h3>
+                    Learning Achievement
+                </h3>
+
+                <p>
+                    Recognition for consistent
+                    learning participation.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         ASSESSMENTS
+    ===================================================== -->
+
+    <section
+        id="assessments"
+        class="dashboard-section"
+    >
+
+        <h2>
+            Assessment Statistics
+        </h2>
+
+
+        <div class="stats-grid">
+
+
+            <div class="stat-card">
+
+                <h3 id="totalAssessments">
+                    0
+                </h3>
+
+                <p>
+                    Total Assessments
+                </p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3 id="completedAssessments">
+                    0
+                </h3>
+
+                <p>
+                    Completed
+                </p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3 id="averageScore">
+                    0%
+                </h3>
+
+                <p>
+                    Average Score
+                </p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3 id="passingRate">
+                    0%
+                </h3>
+
+                <p>
+                    Passing Rate
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         PARTICIPATION
+    ===================================================== -->
+
+    <section
+        id="participation"
+        class="dashboard-section"
+    >
+
+        <h2>
+            Participation
+        </h2>
+
+
+        <div class="card table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Trainee
+                        </th>
+
+                        <th>
+                            Course
+                        </th>
+
+                        <th>
+                            Attendance
+                        </th>
+
+                        <th>
+                            Activities
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="participationTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         NOTIFICATIONS
+    ===================================================== -->
+
+    <section
+        id="notifications"
+        class="dashboard-section"
+    >
+
+        <div class="section-header">
+
+            <h2>
+                Notifications
+            </h2>
+
+            <button
+                class="primary-btn"
+                onclick="createNotification()"
+            >
+                Create Notification
+            </button>
+
+        </div>
+
+
+        <div id="notificationList">
+
+            <p class="empty">
+                No notifications.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         ACHIEVEMENTS & CONTENT
+    ===================================================== -->
+
+    <section
+        id="content"
+        class="dashboard-section"
+    >
+
+        <div class="section-header">
+
+            <h2>
+                Achievements & Content
+            </h2>
+
+        </div>
+
+
+        <div class="achievement-grid">
+
+
+            <div class="achievement-card">
+
+                <h3>
+                    Learning Champion
+                </h3>
+
+                <p>
+                    Awarded for exceptional learning
+                    consistency and participation.
+                </p>
+
+            </div>
+
+
+            <div class="achievement-card">
+
+                <h3>
+                    Top Performer
+                </h3>
+
+                <p>
+                    Awarded to trainees with
+                    outstanding assessment results.
+                </p>
+
+            </div>
+
+
+            <div class="achievement-card">
+
+                <h3>
+                    Active Contributor
+                </h3>
+
+                <p>
+                    Awarded for strong participation
+                    in organizational learning.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>
+                Platform Content
+            </h3>
+
+            <p>
+                Manage achievements, learning content,
+                announcements and platform resources
+                from this section.
+            </p>
+
+        </div>
+
+    </section>
+
+
+</main>
 
 
 
 <!-- =========================================================
-     OVERVIEW
+     JAVASCRIPT
 ========================================================= -->
 
-<section
-    id="overview"
-    class="dashboard-section active-section"
->
+<script src="admin.js"></script>
 
-    <h2>Platform Overview</h2>
+</body>
 
-
-    <div class="stats-grid">
-
-
-        <div class="stat-card">
-
-            <h3 id="totalUsers">
-                0
-            </h3>
-
-            <p>
-                Total Users
-            </p>
-
-        </div>
-
-
-        <div class="stat-card">
-
-            <h3 id="pendingUsers">
-                0
-            </h3>
-
-            <p>
-                Pending Approvals
-            </p>
-
-        </div>
-
-
-        <div class="stat-card">
+</html>
