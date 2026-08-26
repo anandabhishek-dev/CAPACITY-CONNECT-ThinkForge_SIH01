@@ -1,4 +1,17 @@
+// ============================================================
+// CAPACITY CONNECT - SCRIPT.JS
+// ============================================================
+
+
+// ============================================================
+// GLOBAL ROLE VARIABLES
+// ============================================================
+
+// Role selected during registration
 let selectedRole = "trainee";
+
+// Role selected on login screen
+let selectedLoginRole = "trainee";
 
 
 // ============================================================
@@ -50,7 +63,7 @@ function showRegister() {
 
 
 // ============================================================
-// SELECT ROLE
+// SELECT REGISTRATION ROLE
 // ============================================================
 
 function selectRole(button, role) {
@@ -66,6 +79,49 @@ function selectRole(button, role) {
         });
 
     button.classList.add("active-role");
+
+    console.log(
+        "Registration role selected:",
+        selectedRole
+    );
+}
+
+
+// ============================================================
+// SELECT LOGIN ROLE
+// ============================================================
+
+function selectLoginRole(button, role) {
+
+    selectedLoginRole = role;
+
+    document
+        .querySelectorAll(".login-role")
+        .forEach(function (item) {
+
+            item.classList.remove("active");
+
+        });
+
+    button.classList.add("active");
+
+
+    // Clear previous error
+
+    const roleError =
+        document.getElementById("roleError");
+
+    if (roleError) {
+
+        roleError.textContent = "";
+
+    }
+
+
+    console.log(
+        "Login role selected:",
+        selectedLoginRole
+    );
 }
 
 
@@ -75,7 +131,14 @@ function selectRole(button, role) {
 
 function togglePassword(id, button) {
 
-    const input = document.getElementById(id);
+    const input =
+        document.getElementById(id);
+
+
+    if (!input) {
+        return;
+    }
+
 
     if (input.type === "password") {
 
@@ -83,11 +146,14 @@ function togglePassword(id, button) {
 
         button.innerText = "Hide";
 
-    } else {
+    }
+
+    else {
 
         input.type = "password";
 
         button.innerText = "Show";
+
     }
 }
 
@@ -99,81 +165,299 @@ function togglePassword(id, button) {
 async function login() {
 
     const email =
-        document.getElementById("loginEmail").value.trim();
+        document
+            .getElementById("loginEmail")
+            .value
+            .trim();
 
     const password =
-        document.getElementById("loginPassword").value;
+        document
+            .getElementById("loginPassword")
+            .value;
 
 
-    // Check empty fields
+    // --------------------------------------------------------
+    // CHECK EMPTY FIELDS
+    // --------------------------------------------------------
 
-    if (email === "" || password === "") {
+    if (
+        email === "" ||
+        password === ""
+    ) {
 
-        alert("Please enter email and password.");
+        alert(
+            "Please enter email and password."
+        );
 
         return;
     }
 
 
-    try {
+    // --------------------------------------------------------
+    // CLEAR OLD ROLE ERROR
+    // --------------------------------------------------------
 
-        const response = await fetch(
-            "http://127.0.0.1:8000/api/auth/login",
-            {
-                method: "POST",
+    const roleError =
+        document.getElementById("roleError");
 
-                headers: {
-                    "Content-Type": "application/json"
-                },
+    if (roleError) {
 
-                body: JSON.stringify({
+        roleError.textContent = "";
 
-                    email: email,
+    }
 
-                    password: password
 
-                })
-            }
+    // --------------------------------------------------------
+    // LOGIN BUTTON
+    // --------------------------------------------------------
+
+    const loginButton =
+        document.querySelector(
+            "#loginForm .main-button"
         );
 
 
-        const data = await response.json();
+    if (loginButton) {
+
+        loginButton.disabled = true;
+
+        loginButton.innerText =
+            "Signing in...";
+
+    }
 
 
-        // Backend returned an error
+    try {
 
-        if (!response.ok) {
+        // ====================================================
+        // SEND LOGIN REQUEST TO FASTAPI
+        // ====================================================
 
-            alert(data.detail);
+        const response =
+            await fetch(
+                "http://127.0.0.1:8000/api/auth/login",
+                {
+                    method: "POST",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json"
+
+                    },
+
+                    body: JSON.stringify({
+
+                        email:
+                            email,
+
+                        password:
+                            password,
+
+                        selected_role:
+                            selectedLoginRole
+
+                    })
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        console.log(
+            "Login API response:",
+            data
+        );
+
+
+        // ====================================================
+        // WRONG TRAINEE / TRAINER SELECTION
+        // ====================================================
+
+        if (
+            data.role_mismatch === true
+        ) {
+
+            if (roleError) {
+
+                roleError.textContent =
+                    "The selected account type doesn't match this account. Please select the correct account type and try again.";
+
+            }
 
             return;
         }
 
 
-        // Login successful
+        // ====================================================
+        // BACKEND ERROR
+        // ====================================================
 
-        alert(
-            "Login successful!\n\n" +
+        if (!response.ok) {
 
-            "Welcome " + data.name + "\n" +
+            alert(
+                data.detail ||
+                data.message ||
+                "Login failed."
+            );
 
-            "User ID: " + data.user_id + "\n" +
+            return;
+        }
 
-            "Role: " + data.role
+
+        // ====================================================
+        // GET USER ROLE FROM BACKEND
+        // ====================================================
+
+        const userRole =
+            data.role
+                ? data.role.toLowerCase()
+                : "";
+
+
+        // ====================================================
+        // SAVE LOGGED-IN USER
+        // ====================================================
+
+        const user = {
+
+            user_id:
+                data.user_id,
+
+            name:
+                data.name,
+
+            email:
+                data.email ||
+                email,
+
+            role:
+                userRole,
+
+            status:
+                data.status ||
+                "approved"
+
+        };
+
+
+        localStorage.setItem(
+            "capacityConnectUser",
+            JSON.stringify(user)
         );
 
 
-        console.log("Logged in user:", data);
+        console.log(
+            "Logged in user:",
+            user
+        );
 
 
-    } catch (error) {
+        // ====================================================
+        // ADMIN
+        // ====================================================
+        //
+        // IMPORTANT:
+        //
+        // Admin does NOT depend on the Trainee/Trainer
+        // button selected in the UI.
+        //
+        // The backend decides that the account is Admin.
+        //
+        // ====================================================
 
-        console.error(error);
+        if (
+            userRole === "admin"
+        ) {
+
+            window.location.href =
+                "./admin/admin.html";
+
+            return;
+        }
+
+
+        // ====================================================
+        // TRAINEE
+        // ====================================================
+
+        if (
+            userRole === "trainee"
+        ) {
+
+            window.location.href =
+                "./trainee/trainee.html";
+
+            return;
+        }
+
+
+        // ====================================================
+        // TRAINER
+        // ====================================================
+
+        if (
+            userRole === "trainer"
+        ) {
+
+            window.location.href =
+                "./trainer/trainer.html";
+
+            return;
+        }
+
+
+        // ====================================================
+        // UNKNOWN ROLE
+        // ====================================================
+
+        alert(
+            "Unknown account role: " +
+            userRole
+        );
+
+    }
+
+
+    // ========================================================
+    // CONNECTION ERROR
+    // ========================================================
+
+    catch (error) {
+
+        console.error(
+            "Login error:",
+            error
+        );
+
 
         alert(
             "Unable to connect to CAPACITY CONNECT server.\n\n" +
             "Please make sure FastAPI is running."
         );
+
+    }
+
+
+    // ========================================================
+    // RESTORE LOGIN BUTTON
+    // ========================================================
+
+    finally {
+
+        if (loginButton) {
+
+            loginButton.disabled =
+                false;
+
+            loginButton.innerText =
+                "Sign In →";
+
+        }
+
     }
 }
 
@@ -185,16 +469,28 @@ async function login() {
 async function register() {
 
     const name =
-        document.getElementById("name").value.trim();
+        document
+            .getElementById("name")
+            .value
+            .trim();
+
 
     const email =
-        document.getElementById("email").value.trim();
+        document
+            .getElementById("email")
+            .value
+            .trim();
+
 
     const password =
-        document.getElementById("password").value;
+        document
+            .getElementById("password")
+            .value;
 
 
-    // Check empty fields
+    // --------------------------------------------------------
+    // CHECK EMPTY FIELDS
+    // --------------------------------------------------------
 
     if (
         name === "" ||
@@ -202,87 +498,185 @@ async function register() {
         password === ""
     ) {
 
-        alert("Please fill all fields.");
+        alert(
+            "Please fill all fields."
+        );
 
         return;
     }
 
 
-    try {
+    // --------------------------------------------------------
+    // REGISTER BUTTON
+    // --------------------------------------------------------
 
-        const response = await fetch(
-            "http://127.0.0.1:8000/api/auth/register",
-            {
-                method: "POST",
-
-                headers: {
-                    "Content-Type": "application/json"
-                },
-
-                body: JSON.stringify({
-
-                    name: name,
-
-                    email: email,
-
-                    password: password,
-
-                    role: selectedRole
-
-                })
-            }
+    const registerButton =
+        document.querySelector(
+            "#registerForm .main-button"
         );
 
 
-        const data = await response.json();
+    if (registerButton) {
+
+        registerButton.disabled =
+            true;
+
+        registerButton.innerText =
+            "Creating account...";
+
+    }
 
 
-        // Backend returned an error
+    try {
+
+        // ====================================================
+        // SEND REGISTRATION REQUEST
+        // ====================================================
+
+        const response =
+            await fetch(
+                "http://127.0.0.1:8000/api/auth/register",
+                {
+                    method: "POST",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json"
+
+                    },
+
+                    body: JSON.stringify({
+
+                        name:
+                            name,
+
+                        email:
+                            email,
+
+                        password:
+                            password,
+
+                        role:
+                            selectedRole
+
+                    })
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        console.log(
+            "Registration API response:",
+            data
+        );
+
+
+        // ====================================================
+        // BACKEND ERROR
+        // ====================================================
 
         if (!response.ok) {
 
-            alert(data.detail);
+            alert(
+                data.detail ||
+                data.message ||
+                "Registration failed."
+            );
 
             return;
         }
 
 
-        // Registration successful
+        // ====================================================
+        // REGISTRATION SUCCESS
+        // ====================================================
 
         alert(
+
             "Registration successful!\n\n" +
 
-            "Name: " + name + "\n" +
+            "Name: " +
+            name +
 
-            "User ID: " + data.user_id + "\n" +
+            "\nUser ID: " +
+            data.user_id +
 
-            "Role: " + data.role + "\n\n" +
+            "\nRole: " +
+            data.role +
 
-            "Your account is awaiting admin approval."
+            "\n\nYour account is awaiting admin approval."
+
         );
 
 
-        // Clear registration fields
+        // ====================================================
+        // CLEAR FORM
+        // ====================================================
 
-        document.getElementById("name").value = "";
-
-        document.getElementById("email").value = "";
-
-        document.getElementById("password").value = "";
+        document
+            .getElementById("name")
+            .value = "";
 
 
-        // Return to login
+        document
+            .getElementById("email")
+            .value = "";
+
+
+        document
+            .getElementById("password")
+            .value = "";
+
+
+        // ====================================================
+        // RETURN TO LOGIN
+        // ====================================================
 
         showLogin();
 
+    }
 
-    } catch (error) {
 
-        console.error(error);
+    // ========================================================
+    // REGISTRATION CONNECTION ERROR
+    // ========================================================
+
+    catch (error) {
+
+        console.error(
+            "Registration error:",
+            error
+        );
+
 
         alert(
             "Unable to connect to CAPACITY CONNECT server.\n\n" +
             "Please make sure FastAPI is running."
         );
+
+    }
+
+
+    // ========================================================
+    // RESTORE REGISTER BUTTON
+    // ========================================================
+
+    finally {
+
+        if (registerButton) {
+
+            registerButton.disabled =
+                false;
+
+            registerButton.innerText =
+                "Create Account →";
+
+        }
+
     }
 }
