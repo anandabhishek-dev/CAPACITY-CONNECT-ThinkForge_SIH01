@@ -26,8 +26,6 @@
 
             <div class="content">
 
-                
-
                 <h1>
                     Learn.<br>
                     Grow.<br>
@@ -41,8 +39,6 @@
                 </p>
 
             </div>
-
-            
 
         </div>
 
@@ -98,7 +94,9 @@
                 </p>
 
 
+                <!-- ========================================= -->
                 <!-- EMAIL -->
+                <!-- ========================================= -->
 
                 <label for="loginEmail">
                     Email Address
@@ -112,7 +110,9 @@
                 >
 
 
+                <!-- ========================================= -->
                 <!-- PASSWORD -->
+                <!-- ========================================= -->
 
                 <label for="loginPassword">
                     Password
@@ -138,7 +138,93 @@
                 </div>
 
 
+                <!-- ========================================= -->
+                <!-- ACCOUNT TYPE / ROLE SELECTION -->
+                <!-- ========================================= -->
+
+                <label class="role-title">
+                    Sign in as
+                </label>
+
+                <p class="role-subtitle">
+                    Select your account type to continue.
+                </p>
+
+
+                <div class="login-roles">
+
+
+                    <!-- ================================= -->
+                    <!-- TRAINEE -->
+                    <!-- ================================= -->
+
+                    <button
+                        type="button"
+                        class="login-role active"
+                        data-role="trainee"
+                        onclick="selectLoginRole(this, 'trainee')">
+
+                        <div class="login-role-icon">
+                            🎓
+                        </div>
+
+                        <div class="login-role-content">
+
+                            <strong>
+                                Trainee
+                            </strong>
+
+                            <small>
+                                Learn & develop
+                            </small>
+
+                        </div>
+
+                    </button>
+
+
+                    <!-- ================================= -->
+                    <!-- TRAINER -->
+                    <!-- ================================= -->
+
+                    <button
+                        type="button"
+                        class="login-role"
+                        data-role="trainer"
+                        onclick="selectLoginRole(this, 'trainer')">
+
+                        <div class="login-role-icon">
+                            👨‍🏫
+                        </div>
+
+                        <div class="login-role-content">
+
+                            <strong>
+                                Trainer
+                            </strong>
+
+                            <small>
+                                Teach & mentor
+                            </small>
+
+                        </div>
+
+                    </button>
+
+                </div>
+
+
+                <!-- ROLE ERROR MESSAGE -->
+
+                <p
+                    id="roleError"
+                    class="role-error">
+                </p>
+
+
+                <!-- ========================================= -->
                 <!-- OPTIONS -->
+                <!-- ========================================= -->
 
                 <div class="options">
 
@@ -161,7 +247,9 @@
                 </div>
 
 
+                <!-- ========================================= -->
                 <!-- LOGIN BUTTON -->
+                <!-- ========================================= -->
 
                 <button
                     type="button"
@@ -173,7 +261,9 @@
                 </button>
 
 
+                <!-- ========================================= -->
                 <!-- SWITCH TO REGISTER -->
+                <!-- ========================================= -->
 
                 <p class="bottom">
 
@@ -209,7 +299,9 @@
                 </p>
 
 
+                <!-- ========================================= -->
                 <!-- FULL NAME -->
+                <!-- ========================================= -->
 
                 <label for="name">
                     Full Name
@@ -223,7 +315,9 @@
                 >
 
 
+                <!-- ========================================= -->
                 <!-- EMAIL -->
+                <!-- ========================================= -->
 
                 <label for="email">
                     Email Address
@@ -237,7 +331,9 @@
                 >
 
 
+                <!-- ========================================= -->
                 <!-- ACCOUNT TYPE -->
+                <!-- ========================================= -->
 
                 <label>
                     Account Type
@@ -246,7 +342,9 @@
                 <div class="roles">
 
 
+                    <!-- ================================= -->
                     <!-- TRAINEE -->
+                    <!-- ================================= -->
 
                     <button
                         type="button"
@@ -264,7 +362,9 @@
                     </button>
 
 
+                    <!-- ================================= -->
                     <!-- TRAINER -->
+                    <!-- ================================= -->
 
                     <button
                         type="button"
@@ -281,15 +381,12 @@
 
                     </button>
 
-
-                    <!-- ADMIN -->
-
-                    
-
                 </div>
 
 
+                <!-- ========================================= -->
                 <!-- PASSWORD -->
+                <!-- ========================================= -->
 
                 <label for="password">
                     Password
@@ -315,7 +412,9 @@
                 </div>
 
 
+                <!-- ========================================= -->
                 <!-- REGISTER BUTTON -->
+                <!-- ========================================= -->
 
                 <button
                     type="button"
@@ -327,7 +426,9 @@
                 </button>
 
 
+                <!-- ========================================= -->
                 <!-- SWITCH TO LOGIN -->
+                <!-- ========================================= -->
 
                 <p class="bottom">
 
