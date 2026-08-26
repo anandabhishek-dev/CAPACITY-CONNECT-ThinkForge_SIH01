@@ -1,6 +1,14 @@
 // ============================================================
+// CAPACITY CONNECT
 // TRAINER DASHBOARD
 // ============================================================
+
+
+// ============================================================
+// API
+// ============================================================
+
+const API_URL = "http://127.0.0.1:8000";
 
 
 // ============================================================
@@ -14,8 +22,19 @@ let currentUser = null;
 
 if (storedUser) {
 
-    currentUser = JSON.parse(storedUser);
+    try {
 
+        currentUser =
+            JSON.parse(storedUser);
+
+    } catch (error) {
+
+        localStorage.removeItem(
+            "capacityConnectUser"
+        );
+
+        currentUser = null;
+    }
 }
 
 
@@ -23,25 +42,48 @@ if (storedUser) {
 // INITIALIZE DASHBOARD
 // ============================================================
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
 
-    loadTrainerProfile();
+        if (!currentUser) {
 
-    loadCourses();
+            window.location.href =
+                "../index.html";
 
-    loadAssessments();
+            return;
+        }
 
-    loadMaterials();
+        if (currentUser.role !== "trainer") {
 
-    loadResources();
+            alert(
+                "You do not have access to the Trainer Dashboard."
+            );
 
-    loadParticipation();
+            window.location.href =
+                "../index.html";
 
-    loadPerformance();
+            return;
+        }
 
-    updateStats();
+        loadTrainerProfile();
 
-});
+        loadCourses();
+
+        loadAssessments();
+
+        loadMaterials();
+
+        loadResources();
+
+        loadParticipation();
+
+        loadPerformance();
+
+        updateStats();
+
+    }
+);
 
 
 // ============================================================
@@ -54,26 +96,48 @@ function showSection(sectionId) {
         .querySelectorAll(".dashboard-section")
         .forEach(function (section) {
 
-            section.classList.remove("active-section");
+            section.classList.remove(
+                "active-section"
+            );
 
         });
 
+    const selectedSection =
+        document.getElementById(
+            sectionId
+        );
 
-    document
-        .getElementById(sectionId)
-        .classList.add("active-section");
+    if (selectedSection) {
 
+        selectedSection.classList.add(
+            "active-section"
+        );
+
+    }
 
     document
         .querySelectorAll(".nav-item")
         .forEach(function (button) {
 
-            button.classList.remove("active");
+            button.classList.remove(
+                "active"
+            );
 
         });
 
+    const selectedButton =
+        document.querySelector(
+            `.nav-item[onclick="showSection('${sectionId}')"]`
+        );
 
-    event.target.classList.add("active");
+    if (selectedButton) {
+
+        selectedButton.classList.add(
+            "active"
+        );
+
+    }
+
 }
 
 
@@ -83,231 +147,647 @@ function showSection(sectionId) {
 
 function loadTrainerProfile() {
 
-    if (!currentUser) return;
+    if (!currentUser) {
 
+        return;
+    }
 
-    document.getElementById("trainerName").innerText =
+    const name =
         currentUser.name || "Trainer";
 
-
-    document.getElementById("trainerAvatar").innerText =
-        (currentUser.name || "T")
-            .charAt(0)
-            .toUpperCase();
-
-
-    document.getElementById("profileName").value =
-        currentUser.name || "";
-
-
-    document.getElementById("profileEmail").value =
+    const email =
         currentUser.email || "";
 
+    const trainerName =
+        document.getElementById(
+            "trainerName"
+        );
+
+    if (trainerName) {
+
+        trainerName.innerText =
+            name;
+
+    }
+
+    const trainerAvatar =
+        document.getElementById(
+            "trainerAvatar"
+        );
+
+    if (trainerAvatar) {
+
+        trainerAvatar.innerText =
+            name
+                .charAt(0)
+                .toUpperCase();
+
+    }
+
+    const profileName =
+        document.getElementById(
+            "profileName"
+        );
+
+    if (profileName) {
+
+        profileName.value =
+            name;
+
+    }
+
+    const profileEmail =
+        document.getElementById(
+            "profileEmail"
+        );
+
+    if (profileEmail) {
+
+        profileEmail.value =
+            email;
+
+    }
 
     const profile =
         JSON.parse(
-            localStorage.getItem("trainerProfile") || "{}"
+            localStorage.getItem(
+                "trainerProfile"
+            ) || "{}"
         );
 
+    const expertise =
+        document.getElementById(
+            "profileExpertise"
+        );
 
-    document.getElementById("profileExpertise").value =
-        profile.expertise || "";
+    if (expertise) {
 
+        expertise.value =
+            profile.expertise || "";
 
-    document.getElementById("profileExperience").value =
-        profile.experience || "";
+    }
 
+    const experience =
+        document.getElementById(
+            "profileExperience"
+        );
 
-    document.getElementById("profileAbout").value =
-        profile.about || "";
+    if (experience) {
+
+        experience.value =
+            profile.experience || "";
+
+    }
+
+    const about =
+        document.getElementById(
+            "profileAbout"
+        );
+
+    if (about) {
+
+        about.value =
+            profile.about || "";
+
+    }
+
 }
 
+
+// ============================================================
+// SAVE PROFILE
+// ============================================================
 
 function saveProfile(event) {
 
     event.preventDefault();
 
-
     const profile = {
 
         name:
-            document.getElementById("profileName").value,
+            document.getElementById(
+                "profileName"
+            ).value,
 
         email:
-            document.getElementById("profileEmail").value,
+            document.getElementById(
+                "profileEmail"
+            ).value,
 
         expertise:
-            document.getElementById("profileExpertise").value,
+            document.getElementById(
+                "profileExpertise"
+            ).value,
 
         experience:
-            document.getElementById("profileExperience").value,
+            document.getElementById(
+                "profileExperience"
+            ).value,
 
         about:
-            document.getElementById("profileAbout").value
+            document.getElementById(
+                "profileAbout"
+            ).value
 
     };
-
 
     localStorage.setItem(
         "trainerProfile",
         JSON.stringify(profile)
     );
 
+    const trainerName =
+        document.getElementById(
+            "trainerName"
+        );
 
-    document.getElementById("trainerName").innerText =
-        profile.name;
+    if (trainerName) {
 
+        trainerName.innerText =
+            profile.name;
 
-    document.getElementById("trainerAvatar").innerText =
-        profile.name.charAt(0).toUpperCase();
+    }
 
+    const trainerAvatar =
+        document.getElementById(
+            "trainerAvatar"
+        );
 
-    alert("Trainer profile saved successfully.");
+    if (trainerAvatar) {
+
+        trainerAvatar.innerText =
+            profile.name
+                .charAt(0)
+                .toUpperCase();
+
+    }
+
+    alert(
+        "Trainer profile saved successfully."
+    );
+
 }
 
 
 // ============================================================
-// COURSES
+// COURSE MODAL
 // ============================================================
 
 function openCourseModal() {
 
-    document.getElementById("courseModal").style.display =
-        "flex";
+    const modal =
+        document.getElementById(
+            "courseModal"
+        );
+
+    if (modal) {
+
+        modal.style.display =
+            "flex";
+
+    }
+
 }
 
 
 function closeCourseModal() {
 
-    document.getElementById("courseModal").style.display =
-        "none";
+    const modal =
+        document.getElementById(
+            "courseModal"
+        );
+
+    if (modal) {
+
+        modal.style.display =
+            "none";
+
+    }
+
 }
 
 
-function createCourse(event) {
+// ============================================================
+// CREATE COURSE
+// ============================================================
+//
+// IMPORTANT:
+// Course is now saved to the BACKEND DATABASE.
+// It is NOT saved to localStorage anymore.
+// ============================================================
+
+async function createCourse(event) {
 
     event.preventDefault();
 
+    const courseNameElement =
+        document.getElementById(
+            "courseName"
+        );
 
-    const courses =
-        JSON.parse(
-            localStorage.getItem("trainerCourses") || "[]"
+    const courseDescriptionElement =
+        document.getElementById(
+            "courseDescription"
+        );
+
+    const courseDurationElement =
+        document.getElementById(
+            "courseDuration"
+        );
+
+    if (!courseNameElement) {
+
+        alert(
+            "Course name field was not found."
+        );
+
+        return;
+    }
+
+    const title =
+        courseNameElement.value.trim();
+
+    const description =
+        courseDescriptionElement
+            ? courseDescriptionElement.value.trim()
+            : "";
+
+    const duration =
+        courseDurationElement
+            ? courseDurationElement.value.trim()
+            : "";
+
+    if (!title) {
+
+        alert(
+            "Please enter a course name."
+        );
+
+        return;
+    }
+
+    if (!currentUser || !currentUser.user_id) {
+
+        alert(
+            "Trainer information is missing. Please login again."
+        );
+
+        return;
+    }
+
+
+    // --------------------------------------------------------
+    // SEND COURSE TO FASTAPI
+    // --------------------------------------------------------
+
+    try {
+
+        const response =
+            await fetch(
+                `${API_URL}/api/courses`,
+                {
+
+                    method: "POST",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json"
+
+                    },
+
+                    body:
+                        JSON.stringify({
+
+                            title:
+                                title,
+
+                            description:
+                                description,
+
+                            duration:
+                                duration,
+
+                            trainer_id:
+                                currentUser.user_id
+
+                        })
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        // ----------------------------------------------------
+        // BACKEND ERROR
+        // ----------------------------------------------------
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.detail ||
+                "Unable to create course."
+            );
+
+        }
+
+
+        // ----------------------------------------------------
+        // SUCCESS
+        // ----------------------------------------------------
+
+        if (event.target) {
+
+            event.target.reset();
+
+        }
+
+        closeCourseModal();
+
+
+        // Reload courses from database
+
+        await loadCourses();
+
+        updateStats();
+
+
+        addActivity(
+            "Created course: " +
+            data.course.title
         );
 
 
-    const course = {
+        alert(
+            "Course created successfully.\n\n" +
+            "Course ID: " +
+            data.course.course_id
+        );
 
-        id: Date.now(),
+    } catch (error) {
 
-        name:
-            document.getElementById("courseName").value,
+        console.error(
+            "Create course error:",
+            error
+        );
 
-        description:
-            document.getElementById("courseDescription").value,
+        alert(
+            "Failed to create course.\n\n" +
+            error.message
+        );
 
-        duration:
-            document.getElementById("courseDuration").value
+    }
 
-    };
-
-
-    courses.push(course);
-
-
-    localStorage.setItem(
-        "trainerCourses",
-        JSON.stringify(courses)
-    );
-
-
-    event.target.reset();
-
-    closeCourseModal();
-
-    loadCourses();
-
-    updateStats();
-
-    addActivity(
-        "Created course: " + course.name
-    );
 }
 
 
-function loadCourses() {
+// ============================================================
+// LOAD TRAINER COURSES
+// ============================================================
+//
+// Courses are now loaded from SQLite through FastAPI.
+// ============================================================
 
-    const courses =
-        JSON.parse(
-            localStorage.getItem("trainerCourses") || "[]"
+async function loadCourses() {
+
+    if (!currentUser || !currentUser.user_id) {
+
+        return [];
+    }
+
+    try {
+
+        const response =
+            await fetch(
+                `${API_URL}/api/trainer/courses?trainer_id=${encodeURIComponent(currentUser.user_id)}`
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.detail ||
+                "Unable to load courses."
+            );
+
+        }
+
+
+        const courses =
+            data.courses || [];
+
+
+        console.log(
+            "Trainer courses from database:",
+            courses
         );
 
 
-    const container =
-        document.getElementById("courseList");
+        // ----------------------------------------------------
+        // COURSE LIST
+        // ----------------------------------------------------
+
+        const container =
+            document.getElementById(
+                "courseList"
+            );
 
 
-    const courseSelect =
-        document.getElementById("materialCourse");
+        if (container) {
+
+            container.innerHTML = "";
 
 
-    const assessmentSelect =
-        document.getElementById("assessmentCourse");
+            courses.forEach(
+                function (course) {
+
+                    container.innerHTML += `
+
+                        <div class="course-card">
+
+                            <h3>
+                                ${escapeHTML(course.title)}
+                            </h3>
+
+                            <p>
+                                ${escapeHTML(course.description || "")}
+                            </p>
+
+                            <strong>
+                                Duration:
+                                ${escapeHTML(
+                                    course.duration ||
+                                    "Not specified"
+                                )}
+                            </strong>
+
+                            <p>
+                                Course ID:
+                                ${escapeHTML(course.course_id)}
+                            </p>
+
+                        </div>
+
+                    `;
+
+                }
+            );
 
 
-    container.innerHTML = "";
+            if (courses.length === 0) {
 
-    courseSelect.innerHTML =
-        '<option value="">Select Course</option>';
+                container.innerHTML =
+                    '<p class="empty">No courses created yet.</p>';
 
-    assessmentSelect.innerHTML =
-        '<option value="">Select Course</option>';
+            }
 
-
-    courses.forEach(function (course) {
-
-        container.innerHTML += `
-
-            <div class="course-card">
-
-                <h3>${course.name}</h3>
-
-                <p>${course.description}</p>
-
-                <strong>
-                    Duration: ${course.duration || "Not specified"}
-                </strong>
-
-            </div>
-
-        `;
+        }
 
 
-        courseSelect.innerHTML += `
+        // ----------------------------------------------------
+        // POPULATE COURSE SELECTS
+        // ----------------------------------------------------
 
-            <option value="${course.id}">
-                ${course.name}
-            </option>
-
-        `;
-
-
-        assessmentSelect.innerHTML += `
-
-            <option value="${course.id}">
-                ${course.name}
-            </option>
-
-        `;
-
-    });
+        populateCourseSelect(
+            "materialCourse",
+            courses
+        );
 
 
-    if (courses.length === 0) {
+        populateCourseSelect(
+            "assessmentCourse",
+            courses
+        );
 
-        container.innerHTML =
-            '<p class="empty">No courses created yet.</p>';
+
+        return courses;
+
+    } catch (error) {
+
+        console.error(
+            "Load courses error:",
+            error
+        );
+
+
+        const container =
+            document.getElementById(
+                "courseList"
+            );
+
+
+        if (container) {
+
+            container.innerHTML =
+                `
+                <p class="empty">
+                    Unable to load courses from server.
+                    Please make sure the FastAPI server is running.
+                </p>
+                `;
+
+        }
+
+
+        return [];
 
     }
+
+}
+
+
+// ============================================================
+// POPULATE COURSE DROPDOWN
+// ============================================================
+
+function populateCourseSelect(
+    selectId,
+    courses
+) {
+
+    const select =
+        document.getElementById(
+            selectId
+        );
+
+    if (!select) {
+
+        console.log(
+            selectId +
+            " dropdown not found on this page."
+        );
+
+        return;
+    }
+
+    select.innerHTML = "";
+
+
+    if (
+        !courses ||
+        courses.length === 0
+    ) {
+
+        select.innerHTML = `
+
+            <option value="">
+                No courses available - create a course first
+            </option>
+
+        `;
+
+        select.disabled = true;
+
+        return;
+    }
+
+
+    select.disabled = false;
+
+
+    select.innerHTML = `
+
+        <option value="">
+            Select Course
+        </option>
+
+    `;
+
+
+    courses.forEach(
+        function (course) {
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+
+            // IMPORTANT:
+            // Backend course ID is used here.
+
+            option.value =
+                course.course_id;
+
+
+            option.textContent =
+                course.title;
+
+
+            select.appendChild(
+                option
+            );
+
+        }
+    );
+
 }
 
 
@@ -317,179 +797,488 @@ function loadCourses() {
 
 function openAssessmentModal() {
 
-    document.getElementById("assessmentModal").style.display =
-        "flex";
+    const modal =
+        document.getElementById(
+            "assessmentModal"
+        );
+
+    if (!modal) {
+
+        alert(
+            "Assessment modal was not found."
+        );
+
+        return;
+    }
+
+
+    loadCourses().then(
+        function (courses) {
+
+            if (
+                !courses ||
+                courses.length === 0
+            ) {
+
+                alert(
+                    "You cannot create an assessment yet.\n\n" +
+                    "Please create a course first."
+                );
+
+                return;
+            }
+
+            modal.style.display =
+                "flex";
+
+        }
+    );
+
 }
 
 
 function closeAssessmentModal() {
 
-    document.getElementById("assessmentModal").style.display =
-        "none";
+    const modal =
+        document.getElementById(
+            "assessmentModal"
+        );
+
+    if (modal) {
+
+        modal.style.display =
+            "none";
+
+    }
+
 }
 
+
+// ============================================================
+// CREATE ASSESSMENT
+// ============================================================
 
 function createAssessment(event) {
 
     event.preventDefault();
 
 
-    const assessments =
-        JSON.parse(
-            localStorage.getItem("trainerAssessments") || "[]"
+    const titleElement =
+        document.getElementById(
+            "assessmentTitle"
+        );
+
+    const courseElement =
+        document.getElementById(
+            "assessmentCourse"
+        );
+
+    const deadlineElement =
+        document.getElementById(
+            "assessmentDeadline"
+        );
+
+    const questionsElement =
+        document.getElementById(
+            "assessmentQuestions"
         );
 
 
-    const assessment = {
+    if (!titleElement) {
 
-        id: Date.now(),
+        alert(
+            "Assessment title field was not found."
+        );
 
-        title:
-            document.getElementById("assessmentTitle").value,
-
-        courseId:
-            document.getElementById("assessmentCourse").value,
-
-        deadline:
-            document.getElementById("assessmentDeadline").value,
-
-        questions:
-            document.getElementById("assessmentQuestions").value
-
-    };
+        return;
+    }
 
 
-    assessments.push(assessment);
+    if (!courseElement) {
+
+        alert(
+            "Course selection field was not found."
+        );
+
+        return;
+    }
 
 
-    localStorage.setItem(
-        "trainerAssessments",
-        JSON.stringify(assessments)
-    );
+    const title =
+        titleElement.value.trim();
 
 
-    event.target.reset();
+    if (!title) {
 
-    closeAssessmentModal();
+        alert(
+            "Please enter an assessment title."
+        );
 
-    loadAssessments();
+        return;
+    }
 
-    updateStats();
 
-    addActivity(
-        "Created assessment: " + assessment.title
-    );
+    const courseId =
+        courseElement.value;
+
+
+    if (!courseId) {
+
+        alert(
+            "Please select a course."
+        );
+
+        return;
+    }
+
+
+    // --------------------------------------------------------
+    // Get courses from backend
+    // --------------------------------------------------------
+
+    fetch(
+        `${API_URL}/api/trainer/courses?trainer_id=${encodeURIComponent(currentUser.user_id)}`
+    )
+        .then(
+            function (response) {
+
+                return response.json();
+
+            }
+        )
+        .then(
+            function (data) {
+
+                if (!data.success) {
+
+                    throw new Error(
+                        data.detail ||
+                        "Unable to load courses."
+                    );
+
+                }
+
+
+                const courses =
+                    data.courses || [];
+
+
+                const selectedCourse =
+                    courses.find(
+                        function (course) {
+
+                            return String(
+                                course.course_id
+                            ) ===
+                            String(courseId);
+
+                        }
+                    );
+
+
+                if (!selectedCourse) {
+
+                    alert(
+                        "The selected course could not be found."
+                    );
+
+                    return;
+                }
+
+
+                const assessments =
+                    JSON.parse(
+                        localStorage.getItem(
+                            "trainerAssessments"
+                        ) || "[]"
+                    );
+
+
+                const assessment = {
+
+                    id:
+                        Date.now(),
+
+                    title:
+                        title,
+
+                    courseId:
+                        selectedCourse.course_id,
+
+                    courseName:
+                        selectedCourse.title,
+
+                    deadline:
+                        deadlineElement
+                            ? deadlineElement.value
+                            : "",
+
+                    questions:
+                        questionsElement
+                            ? questionsElement.value.trim()
+                            : "",
+
+                    trainerId:
+                        currentUser
+                            ? currentUser.user_id
+                            : null,
+
+                    createdAt:
+                        new Date().toISOString()
+
+                };
+
+
+                assessments.push(
+                    assessment
+                );
+
+
+                localStorage.setItem(
+                    "trainerAssessments",
+                    JSON.stringify(
+                        assessments
+                    )
+                );
+
+
+                if (event.target) {
+
+                    event.target.reset();
+
+                }
+
+
+                closeAssessmentModal();
+
+
+                loadAssessments();
+
+                updateStats();
+
+
+                addActivity(
+                    "Created assessment: " +
+                    assessment.title +
+                    " for " +
+                    selectedCourse.title
+                );
+
+
+                alert(
+                    "Assessment created successfully.\n\n" +
+                    "Course: " +
+                    selectedCourse.title
+                );
+
+            }
+        )
+        .catch(
+            function (error) {
+
+                console.error(
+                    "Assessment error:",
+                    error
+                );
+
+                alert(
+                    "Unable to load course information.\n\n" +
+                    error.message
+                );
+
+            }
+        );
+
 }
 
+
+// ============================================================
+// LOAD ASSESSMENTS
+// ============================================================
 
 function loadAssessments() {
 
     const assessments =
         JSON.parse(
-            localStorage.getItem("trainerAssessments") || "[]"
-        );
-
-
-    const courses =
-        JSON.parse(
-            localStorage.getItem("trainerCourses") || "[]"
+            localStorage.getItem(
+                "trainerAssessments"
+            ) || "[]"
         );
 
 
     const container =
-        document.getElementById("assessmentList");
+        document.getElementById(
+            "assessmentList"
+        );
 
 
     const upcoming =
-        document.getElementById("upcomingAssessments");
+        document.getElementById(
+            "upcomingAssessments"
+        );
 
 
-    container.innerHTML = "";
+    if (container) {
 
-    upcoming.innerHTML = "";
-
-
-    assessments.forEach(function (assessment) {
-
-        const course =
-            courses.find(
-                c => String(c.id) === String(assessment.courseId)
-            );
+        container.innerHTML = "";
 
 
-        const deadline =
-            new Date(assessment.deadline);
+        assessments.forEach(
+            function (assessment) {
+
+                const deadline =
+                    assessment.deadline
+                        ? new Date(
+                            assessment.deadline
+                        )
+                        : null;
 
 
-        container.innerHTML += `
-
-            <div class="card">
-
-                <h3>${assessment.title}</h3>
-
-                <p>
-                    Course:
-                    ${course ? course.name : "Unknown"}
-                </p>
-
-                <p>
-                    Deadline:
-                    ${deadline.toLocaleString()}
-                </p>
-
-            </div>
-
-        `;
+                let deadlineText =
+                    "No deadline";
 
 
-        upcoming.innerHTML += `
+                if (
+                    deadline &&
+                    !isNaN(deadline.getTime())
+                ) {
 
-            <p class="activity">
+                    deadlineText =
+                        deadline.toLocaleString();
 
-                <strong>
-                    ${assessment.title}
-                </strong>
-
-                <br>
-
-                Deadline:
-                ${deadline.toLocaleString()}
-
-            </p>
-
-        `;
-
-    });
+                }
 
 
-    if (assessments.length === 0) {
+                container.innerHTML += `
 
-        container.innerHTML =
-            '<p class="empty">No assessments created yet.</p>';
+                    <div class="card">
 
-        upcoming.innerHTML =
-            '<p class="empty">No upcoming assessments.</p>';
+                        <h3>
+                            ${escapeHTML(
+                                assessment.title
+                            )}
+                        </h3>
+
+                        <p>
+                            Course:
+                            ${escapeHTML(
+                                assessment.courseName ||
+                                "Unknown"
+                            )}
+                        </p>
+
+                        <p>
+                            Deadline:
+                            ${escapeHTML(
+                                deadlineText
+                            )}
+                        </p>
+
+                    </div>
+
+                `;
+
+            }
+        );
+
+
+        if (assessments.length === 0) {
+
+            container.innerHTML =
+                '<p class="empty">No assessments created yet.</p>';
+
+        }
 
     }
+
+
+    if (upcoming) {
+
+        upcoming.innerHTML = "";
+
+
+        assessments.forEach(
+            function (assessment) {
+
+                const deadline =
+                    assessment.deadline
+                        ? new Date(
+                            assessment.deadline
+                        )
+                        : null;
+
+
+                let deadlineText =
+                    "No deadline";
+
+
+                if (
+                    deadline &&
+                    !isNaN(deadline.getTime())
+                ) {
+
+                    deadlineText =
+                        deadline.toLocaleString();
+
+                }
+
+
+                upcoming.innerHTML += `
+
+                    <p class="activity">
+
+                        <strong>
+                            ${escapeHTML(
+                                assessment.title
+                            )}
+                        </strong>
+
+                        <br>
+
+                        Deadline:
+                        ${escapeHTML(
+                            deadlineText
+                        )}
+
+                    </p>
+
+                `;
+
+            }
+        );
+
+
+        if (assessments.length === 0) {
+
+            upcoming.innerHTML =
+                '<p class="empty">No upcoming assessments.</p>';
+
+        }
+
+    }
+
 }
 
 
 // ============================================================
-// MATERIAL UPLOAD
+// MATERIALS
 // ============================================================
 
 function uploadMaterial(event) {
 
     event.preventDefault();
 
-
     const file =
-        document.getElementById("materialFile").files[0];
+        document.getElementById(
+            "materialFile"
+        ).files[0];
 
 
     if (!file) {
 
-        alert("Please select a file.");
+        alert(
+            "Please select a file."
+        );
 
         return;
     }
@@ -497,19 +1286,26 @@ function uploadMaterial(event) {
 
     const materials =
         JSON.parse(
-            localStorage.getItem("trainerMaterials") || "[]"
+            localStorage.getItem(
+                "trainerMaterials"
+            ) || "[]"
         );
 
 
     const material = {
 
-        id: Date.now(),
+        id:
+            Date.now(),
 
         title:
-            document.getElementById("materialTitle").value,
+            document.getElementById(
+                "materialTitle"
+            ).value,
 
         courseId:
-            document.getElementById("materialCourse").value,
+            document.getElementById(
+                "materialCourse"
+            ).value,
 
         fileName:
             file.name
@@ -517,12 +1313,26 @@ function uploadMaterial(event) {
     };
 
 
-    materials.push(material);
+    if (!material.courseId) {
+
+        alert(
+            "Please select a course."
+        );
+
+        return;
+    }
+
+
+    materials.push(
+        material
+    );
 
 
     localStorage.setItem(
         "trainerMaterials",
-        JSON.stringify(materials)
+        JSON.stringify(
+            materials
+        )
     );
 
 
@@ -532,8 +1342,10 @@ function uploadMaterial(event) {
 
     updateStats();
 
+
     addActivity(
-        "Uploaded material: " + material.title
+        "Uploaded material: " +
+        material.title
     );
 
 
@@ -541,6 +1353,7 @@ function uploadMaterial(event) {
         "Material added to the trainer library.\n\n" +
         "Actual server upload will be connected later."
     );
+
 }
 
 
@@ -548,37 +1361,53 @@ function loadMaterials() {
 
     const materials =
         JSON.parse(
-            localStorage.getItem("trainerMaterials") || "[]"
+            localStorage.getItem(
+                "trainerMaterials"
+            ) || "[]"
         );
 
 
     const container =
-        document.getElementById("materialList");
+        document.getElementById(
+            "materialList"
+        );
+
+
+    if (!container) {
+
+        return;
+    }
 
 
     container.innerHTML = "";
 
 
-    materials.forEach(function (material) {
+    materials.forEach(
+        function (material) {
 
-        container.innerHTML += `
+            container.innerHTML += `
 
-            <p class="activity">
+                <p class="activity">
 
-                <strong>
-                    ${material.title}
-                </strong>
+                    <strong>
+                        ${escapeHTML(
+                            material.title
+                        )}
+                    </strong>
 
-                <br>
+                    <br>
 
-                File:
-                ${material.fileName}
+                    File:
+                    ${escapeHTML(
+                        material.fileName
+                    )}
 
-            </p>
+                </p>
 
-        `;
+            `;
 
-    });
+        }
+    );
 
 
     if (materials.length === 0) {
@@ -587,6 +1416,7 @@ function loadMaterials() {
             '<p class="empty">No materials uploaded.</p>';
 
     }
+
 }
 
 
@@ -597,30 +1427,47 @@ function loadMaterials() {
 function addResource() {
 
     const title =
-        prompt("Enter resource title:");
+        prompt(
+            "Enter resource title:"
+        );
 
-    if (!title) return;
+
+    if (!title) {
+
+        return;
+    }
 
 
     const url =
-        prompt("Enter resource URL:");
+        prompt(
+            "Enter resource URL:"
+        );
 
-    if (!url) return;
+
+    if (!url) {
+
+        return;
+    }
 
 
     const resources =
         JSON.parse(
-            localStorage.getItem("trainerResources") || "[]"
+            localStorage.getItem(
+                "trainerResources"
+            ) || "[]"
         );
 
 
     resources.push({
 
-        id: Date.now(),
+        id:
+            Date.now(),
 
-        title: title,
+        title:
+            title,
 
-        url: url
+        url:
+            url
 
     });
 
@@ -633,9 +1480,12 @@ function addResource() {
 
     loadResources();
 
+
     addActivity(
-        "Added resource: " + title
+        "Added resource: " +
+        title
     );
+
 }
 
 
@@ -643,41 +1493,58 @@ function loadResources() {
 
     const resources =
         JSON.parse(
-            localStorage.getItem("trainerResources") || "[]"
+            localStorage.getItem(
+                "trainerResources"
+            ) || "[]"
         );
 
 
     const container =
-        document.getElementById("resourceList");
+        document.getElementById(
+            "resourceList"
+        );
+
+
+    if (!container) {
+
+        return;
+    }
 
 
     container.innerHTML = "";
 
 
-    resources.forEach(function (resource) {
+    resources.forEach(
+        function (resource) {
 
-        container.innerHTML += `
+            container.innerHTML += `
 
-            <div class="resource-card">
+                <div class="resource-card">
 
-                <h3>
-                    ${resource.title}
-                </h3>
+                    <h3>
+                        ${escapeHTML(
+                            resource.title
+                        )}
+                    </h3>
 
-                <br>
+                    <br>
 
-                <a
-                    href="${resource.url}"
-                    target="_blank"
-                >
-                    Open Resource
-                </a>
+                    <a
+                        href="${escapeAttribute(
+                            resource.url
+                        )}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Open Resource
+                    </a>
 
-            </div>
+                </div>
 
-        `;
+            `;
 
-    });
+        }
+    );
 
 
     if (resources.length === 0) {
@@ -686,6 +1553,7 @@ function loadResources() {
             '<p class="empty">No resources added.</p>';
 
     }
+
 }
 
 
@@ -698,60 +1566,118 @@ function loadParticipation() {
     const trainees = [
 
         {
-            name: "Aarav Sharma",
-            course: "Web Development",
-            attendance: "92%",
-            activities: "18/20",
-            status: "Active"
+            name:
+                "Aarav Sharma",
+
+            course:
+                "Web Development",
+
+            attendance:
+                "92%",
+
+            activities:
+                "18/20",
+
+            status:
+                "Active"
         },
 
         {
-            name: "Priya Singh",
-            course: "Web Development",
-            attendance: "85%",
-            activities: "16/20",
-            status: "Active"
+            name:
+                "Priya Singh",
+
+            course:
+                "Web Development",
+
+            attendance:
+                "85%",
+
+            activities:
+                "16/20",
+
+            status:
+                "Active"
         },
 
         {
-            name: "Rahul Kumar",
-            course: "Data Science",
-            attendance: "76%",
-            activities: "13/20",
-            status: "Needs Attention"
+            name:
+                "Rahul Kumar",
+
+            course:
+                "Data Science",
+
+            attendance:
+                "76%",
+
+            activities:
+                "13/20",
+
+            status:
+                "Needs Attention"
         }
 
     ];
 
 
     const table =
-        document.getElementById("participationTable");
+        document.getElementById(
+            "participationTable"
+        );
+
+
+    if (!table) {
+
+        return;
+    }
 
 
     table.innerHTML = "";
 
 
-    trainees.forEach(function (trainee) {
+    trainees.forEach(
+        function (trainee) {
 
-        table.innerHTML += `
+            table.innerHTML += `
 
-            <tr>
+                <tr>
 
-                <td>${trainee.name}</td>
+                    <td>
+                        ${escapeHTML(
+                            trainee.name
+                        )}
+                    </td>
 
-                <td>${trainee.course}</td>
+                    <td>
+                        ${escapeHTML(
+                            trainee.course
+                        )}
+                    </td>
 
-                <td>${trainee.attendance}</td>
+                    <td>
+                        ${escapeHTML(
+                            trainee.attendance
+                        )}
+                    </td>
 
-                <td>${trainee.activities}</td>
+                    <td>
+                        ${escapeHTML(
+                            trainee.activities
+                        )}
+                    </td>
 
-                <td>${trainee.status}</td>
+                    <td>
+                        ${escapeHTML(
+                            trainee.status
+                        )}
+                    </td>
 
-            </tr>
+                </tr>
 
-        `;
+            `;
 
-    });
+        }
+    );
+
 }
 
 
@@ -764,60 +1690,118 @@ function loadPerformance() {
     const performance = [
 
         {
-            name: "Aarav Sharma",
-            course: "Web Development",
-            assessment: "JavaScript Basics",
-            score: "88%",
-            level: "Excellent"
+            name:
+                "Aarav Sharma",
+
+            course:
+                "Web Development",
+
+            assessment:
+                "JavaScript Basics",
+
+            score:
+                "88%",
+
+            level:
+                "Excellent"
         },
 
         {
-            name: "Priya Singh",
-            course: "Web Development",
-            assessment: "JavaScript Basics",
-            score: "76%",
-            level: "Good"
+            name:
+                "Priya Singh",
+
+            course:
+                "Web Development",
+
+            assessment:
+                "JavaScript Basics",
+
+            score:
+                "76%",
+
+            level:
+                "Good"
         },
 
         {
-            name: "Rahul Kumar",
-            course: "Data Science",
-            assessment: "Python Basics",
-            score: "54%",
-            level: "Needs Improvement"
+            name:
+                "Rahul Kumar",
+
+            course:
+                "Data Science",
+
+            assessment:
+                "Python Basics",
+
+            score:
+                "54%",
+
+            level:
+                "Needs Improvement"
         }
 
     ];
 
 
     const table =
-        document.getElementById("performanceTable");
+        document.getElementById(
+            "performanceTable"
+        );
+
+
+    if (!table) {
+
+        return;
+    }
 
 
     table.innerHTML = "";
 
 
-    performance.forEach(function (student) {
+    performance.forEach(
+        function (student) {
 
-        table.innerHTML += `
+            table.innerHTML += `
 
-            <tr>
+                <tr>
 
-                <td>${student.name}</td>
+                    <td>
+                        ${escapeHTML(
+                            student.name
+                        )}
+                    </td>
 
-                <td>${student.course}</td>
+                    <td>
+                        ${escapeHTML(
+                            student.course
+                        )}
+                    </td>
 
-                <td>${student.assessment}</td>
+                    <td>
+                        ${escapeHTML(
+                            student.assessment
+                        )}
+                    </td>
 
-                <td>${student.score}</td>
+                    <td>
+                        ${escapeHTML(
+                            student.score
+                        )}
+                    </td>
 
-                <td>${student.level}</td>
+                    <td>
+                        ${escapeHTML(
+                            student.level
+                        )}
+                    </td>
 
-            </tr>
+                </tr>
 
-        `;
+            `;
 
-    });
+        }
+    );
+
 }
 
 
@@ -825,40 +1809,111 @@ function loadPerformance() {
 // DASHBOARD STATS
 // ============================================================
 
-function updateStats() {
-
-    const courses =
-        JSON.parse(
-            localStorage.getItem("trainerCourses") || "[]"
-        );
-
+async function updateStats() {
 
     const assessments =
         JSON.parse(
-            localStorage.getItem("trainerAssessments") || "[]"
+            localStorage.getItem(
+                "trainerAssessments"
+            ) || "[]"
         );
 
 
     const materials =
         JSON.parse(
-            localStorage.getItem("trainerMaterials") || "[]"
+            localStorage.getItem(
+                "trainerMaterials"
+            ) || "[]"
         );
 
 
-    document.getElementById("courseCount").innerText =
-        courses.length;
+    let courses = [];
 
 
-    document.getElementById("assessmentCount").innerText =
-        assessments.length;
+    try {
+
+        const response =
+            await fetch(
+                `${API_URL}/api/trainer/courses?trainer_id=${encodeURIComponent(currentUser.user_id)}`
+            );
 
 
-    document.getElementById("materialCount").innerText =
-        materials.length;
+        const data =
+            await response.json();
 
 
-    document.getElementById("traineeCount").innerText =
-        3;
+        if (response.ok) {
+
+            courses =
+                data.courses || [];
+
+        }
+
+    } catch (error) {
+
+        console.error(
+            "Unable to load course statistics:",
+            error
+        );
+
+    }
+
+
+    const courseCount =
+        document.getElementById(
+            "courseCount"
+        );
+
+
+    if (courseCount) {
+
+        courseCount.innerText =
+            courses.length;
+
+    }
+
+
+    const assessmentCount =
+        document.getElementById(
+            "assessmentCount"
+        );
+
+
+    if (assessmentCount) {
+
+        assessmentCount.innerText =
+            assessments.length;
+
+    }
+
+
+    const materialCount =
+        document.getElementById(
+            "materialCount"
+        );
+
+
+    if (materialCount) {
+
+        materialCount.innerText =
+            materials.length;
+
+    }
+
+
+    const traineeCount =
+        document.getElementById(
+            "traineeCount"
+        );
+
+
+    if (traineeCount) {
+
+        traineeCount.innerText =
+            "3";
+
+    }
+
 }
 
 
@@ -869,19 +1924,88 @@ function updateStats() {
 function addActivity(message) {
 
     const container =
-        document.getElementById("recentActivity");
+        document.getElementById(
+            "recentActivity"
+        );
+
+
+    if (!container) {
+
+        return;
+    }
 
 
     const activity =
-        document.createElement("p");
+        document.createElement(
+            "p"
+        );
 
 
-    activity.className = "activity";
+    activity.className =
+        "activity";
 
-    activity.innerText = message;
+
+    activity.innerText =
+        message;
 
 
-    container.prepend(activity);
+    container.prepend(
+        activity
+    );
+
+}
+
+
+// ============================================================
+// SAFE HTML
+// ============================================================
+
+function escapeHTML(value) {
+
+    if (
+        value === null ||
+        value === undefined
+    ) {
+
+        return "";
+
+    }
+
+
+    return String(value)
+
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+
+        .replace(
+            /</g,
+            "&lt;"
+        )
+
+        .replace(
+            />/g,
+            "&gt;"
+        )
+
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+function escapeAttribute(value) {
+
+    return escapeHTML(value);
+
 }
 
 
@@ -897,5 +2021,6 @@ function logout() {
 
 
     window.location.href =
-        "index.html";
+        "../index.html";
+
 }
