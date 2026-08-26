@@ -7,7 +7,7 @@
 
     <title>Trainer Dashboard | Capacity Connect</title>
 
-    <link rel="stylesheet" href="trainer-dashboard.css">
+    <link rel="stylesheet" href="trainer.css">
 </head>
 
 <body>
@@ -84,6 +84,7 @@
                 </div>
 
                 <div>
+
                     <strong id="trainerName">
                         Trainer
                     </strong>
@@ -91,6 +92,7 @@
                     <small>
                         Trainer
                     </small>
+
                 </div>
 
             </div>
@@ -138,9 +140,11 @@
                     <h3>Upcoming Assessments</h3>
 
                     <div id="upcomingAssessments">
+
                         <p class="empty">
                             No upcoming assessments.
                         </p>
+
                     </div>
 
                 </div>
@@ -177,7 +181,9 @@
 
                 <form onsubmit="saveProfile(event)">
 
-                    <label>Full Name</label>
+                    <label for="profileName">
+                        Full Name
+                    </label>
 
                     <input
                         type="text"
@@ -187,7 +193,9 @@
                     >
 
 
-                    <label>Email</label>
+                    <label for="profileEmail">
+                        Email
+                    </label>
 
                     <input
                         type="email"
@@ -197,7 +205,9 @@
                     >
 
 
-                    <label>Expertise</label>
+                    <label for="profileExpertise">
+                        Expertise
+                    </label>
 
                     <input
                         type="text"
@@ -206,7 +216,9 @@
                     >
 
 
-                    <label>Experience</label>
+                    <label for="profileExperience">
+                        Experience
+                    </label>
 
                     <input
                         type="text"
@@ -215,7 +227,9 @@
                     >
 
 
-                    <label>About</label>
+                    <label for="profileAbout">
+                        About
+                    </label>
 
                     <textarea
                         id="profileAbout"
@@ -244,8 +258,15 @@
             <div class="section-header">
 
                 <div>
-                    <h2>Course Management</h2>
-                    <p>Create and manage training courses.</p>
+
+                    <h2>
+                        Course Management
+                    </h2>
+
+                    <p>
+                        Create and manage training courses.
+                    </p>
+
                 </div>
 
                 <button
@@ -258,7 +279,14 @@
             </div>
 
 
-            <div id="courseList" class="course-grid">
+            <!-- IMPORTANT:
+                 Courses created by the trainer are displayed here.
+            -->
+
+            <div
+                id="courseList"
+                class="course-grid"
+            >
 
             </div>
 
@@ -274,8 +302,15 @@
             <div class="section-header">
 
                 <div>
-                    <h2>Assessments</h2>
-                    <p>Create questionnaires and set deadlines.</p>
+
+                    <h2>
+                        Assessments
+                    </h2>
+
+                    <p>
+                        Create questionnaires and set deadlines.
+                    </p>
+
                 </div>
 
                 <button
@@ -307,7 +342,9 @@
 
                 <form onsubmit="uploadMaterial(event)">
 
-                    <label>Material Title</label>
+                    <label for="materialTitle">
+                        Material Title
+                    </label>
 
                     <input
                         type="text"
@@ -317,14 +354,18 @@
                     >
 
 
-                    <label>Course</label>
+                    <label for="materialCourse">
+                        Course
+                    </label>
 
                     <select id="materialCourse">
 
                     </select>
 
 
-                    <label>Select File</label>
+                    <label for="materialFile">
+                        Select File
+                    </label>
 
                     <input
                         type="file"
@@ -367,8 +408,15 @@
             <div class="section-header">
 
                 <div>
-                    <h2>Trainer Resource Library</h2>
-                    <p>Store useful training resources.</p>
+
+                    <h2>
+                        Trainer Resource Library
+                    </h2>
+
+                    <p>
+                        Store useful training resources.
+                    </p>
+
                 </div>
 
                 <button
@@ -381,7 +429,10 @@
             </div>
 
 
-            <div id="resourceList" class="resource-grid">
+            <div
+                id="resourceList"
+                class="resource-grid"
+            >
 
             </div>
 
@@ -475,34 +526,60 @@
                 &times;
             </span>
 
-            <h2>Create Course</h2>
+
+            <h2>
+                Create Course
+            </h2>
+
+
+            <!-- STEP 6 COURSE FORM -->
 
             <form onsubmit="createCourse(event)">
 
-                <label>Course Name</label>
+                <div class="form-group">
 
-                <input
-                    type="text"
-                    id="courseName"
-                    required
-                >
+                    <label for="courseName">
+                        Course Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="courseName"
+                        placeholder="Enter course name"
+                        required
+                    >
+
+                </div>
 
 
-                <label>Description</label>
+                <div class="form-group">
 
-                <textarea
-                    id="courseDescription"
-                    required
-                ></textarea>
+                    <label for="courseDescription">
+                        Description
+                    </label>
+
+                    <textarea
+                        id="courseDescription"
+                        placeholder="Enter course description"
+                        required
+                    ></textarea>
+
+                </div>
 
 
-                <label>Duration</label>
+                <div class="form-group">
 
-                <input
-                    type="text"
-                    id="courseDuration"
-                    placeholder="e.g. 6 weeks"
-                >
+                    <label for="courseDuration">
+                        Duration
+                    </label>
+
+                    <input
+                        type="text"
+                        id="courseDuration"
+                        placeholder="Example: 6 Weeks"
+                    >
+
+                </div>
 
 
                 <button
@@ -534,11 +611,15 @@
                 &times;
             </span>
 
+
             <h2>Create Assessment</h2>
+
 
             <form onsubmit="createAssessment(event)">
 
-                <label>Assessment Title</label>
+                <label for="assessmentTitle">
+                    Assessment Title
+                </label>
 
                 <input
                     type="text"
@@ -547,14 +628,21 @@
                 >
 
 
-                <label>Course</label>
+                <label for="assessmentCourse">
+                    Course
+                </label>
 
-                <select id="assessmentCourse" required>
+                <select
+                    id="assessmentCourse"
+                    required
+                >
 
                 </select>
 
 
-                <label>Deadline</label>
+                <label for="assessmentDeadline">
+                    Deadline
+                </label>
 
                 <input
                     type="datetime-local"
@@ -563,7 +651,9 @@
                 >
 
 
-                <label>Questionnaire</label>
+                <label for="assessmentQuestions">
+                    Questionnaire
+                </label>
 
                 <textarea
                     id="assessmentQuestions"
@@ -587,7 +677,7 @@
     </div>
 
 
-    <script src="trainer-dashboard.js"></script>
+    <script src="trainer.js"></script>
 
 </body>
 
