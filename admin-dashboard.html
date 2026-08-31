@@ -5,17 +5,11 @@
 
     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Admin Dashboard | Capacity Connect</title>
 
-    <link
-        rel="stylesheet"
-        href="admin.css"
-    >
+    <link rel="stylesheet" href="admin.css">
 
 </head>
 
@@ -23,909 +17,820 @@
 <body>
 
 
-<!-- =========================================================
+    <!-- =========================================================
      SIDEBAR
 ========================================================= -->
 
-<aside class="sidebar">
+    <aside class="sidebar">
 
-    <div class="logo">
+        <div class="logo">
 
-        <h2>CAPACITY</h2>
+            <h2>CAPACITY</h2>
 
-        <span>CONNECT</span>
+            <span>CONNECT</span>
 
-    </div>
+        </div>
 
 
-    <nav>
+        <nav>
 
-        <button
-            class="nav-item active"
-            onclick="showSection('overview')"
-        >
-            Dashboard
+            <button class="nav-item active" onclick="showSection('overview')">
+                Dashboard
+            </button>
+
+            <button class="nav-item" onclick="showSection('users')">
+                User Management
+            </button>
+
+            <button class="nav-item" onclick="showSection('roles')">
+                Role Management
+            </button>
+
+            <button class="nav-item" onclick="showSection('courses')">
+                Course Management
+            </button>
+
+            <button class="nav-item" onclick="showSection('trainers')">
+                Trainers
+            </button>
+
+            <button class="nav-item" onclick="showSection('trainees')">
+                Trainees
+            </button>
+
+            <button class="nav-item" onclick="showSection('certifications')">
+                Certifications
+            </button>
+
+            <button class="nav-item" onclick="showSection('assessments')">
+                Assessment Statistics
+            </button>
+
+            <button class="nav-item" onclick="showSection('participation')">
+                Participation
+            </button>
+
+            <button class="nav-item" onclick="showSection('notifications')">
+                Notifications
+            </button>
+
+            <button class="nav-item" onclick="showSection('content')">
+                Achievements & Content
+            </button>
+
+        </nav>
+
+
+        <button class="logout-btn" onclick="logout()">
+            Logout
         </button>
 
-        <button
-            class="nav-item"
-            onclick="showSection('users')"
-        >
-            User Management
-        </button>
-
-        <button
-            class="nav-item"
-            onclick="showSection('roles')"
-        >
-            Role Management
-        </button>
-
-        <button
-            class="nav-item"
-            onclick="showSection('courses')"
-        >
-            Course Management
-        </button>
-
-        <button
-            class="nav-item"
-            onclick="showSection('trainers')"
-        >
-            Trainers
-        </button>
-
-        <button
-            class="nav-item"
-            onclick="showSection('trainees')"
-        >
-            Trainees
-        </button>
-
-        <button
-            class="nav-item"
-            onclick="showSection('certifications')"
-        >
-            Certifications
-        </button>
-
-        <button
-            class="nav-item"
-            onclick="showSection('assessments')"
-        >
-            Assessment Statistics
-        </button>
-
-        <button
-            class="nav-item"
-            onclick="showSection('participation')"
-        >
-            Participation
-        </button>
-
-        <button
-            class="nav-item"
-            onclick="showSection('notifications')"
-        >
-            Notifications
-        </button>
-
-        <button
-            class="nav-item"
-            onclick="showSection('content')"
-        >
-            Achievements & Content
-        </button>
-
-    </nav>
-
-
-    <button
-        class="logout-btn"
-        onclick="logout()"
-    >
-        Logout
-    </button>
-
-</aside>
+    </aside>
 
 
 
-<!-- =========================================================
+    <!-- =========================================================
      MAIN CONTENT
 ========================================================= -->
 
-<main class="main-content">
+    <main class="main-content">
 
 
-    <!-- =====================================================
+        <!-- =====================================================
          TOPBAR
     ===================================================== -->
 
-    <header class="topbar">
-
-        <div>
-
-            <h1>
-                Admin Dashboard
-            </h1>
-
-            <p>
-                Manage users, courses, learning activities
-                and platform operations.
-            </p>
-
-        </div>
-
-
-        <div class="admin-info">
-
-            <div
-                class="avatar"
-                id="adminAvatar"
-            >
-                A
-            </div>
+        <header class="topbar">
 
             <div>
 
-                <strong id="adminName">
-                    Administrator
-                </strong>
-
-                <small>
-                    Admin
-                </small>
-
-            </div>
-
-        </div>
-
-    </header>
-
-
-
-    <!-- =====================================================
-         OVERVIEW
-    ===================================================== -->
-
-    <section
-        id="overview"
-        class="dashboard-section active-section"
-    >
-
-        <h2>
-            Platform Overview
-        </h2>
-
-
-        <div class="stats-grid">
-
-
-            <div class="stat-card">
-
-                <h3 id="totalUsers">
-                    0
-                </h3>
+                <h1>
+                    Admin Dashboard
+                </h1>
 
                 <p>
-                    Total Users
-                </p>
-
-            </div>
-
-
-            <div class="stat-card">
-
-                <h3 id="pendingUsers">
-                    0
-                </h3>
-
-                <p>
-                    Pending Approvals
-                </p>
-
-            </div>
-
-
-            <div class="stat-card">
-
-                <h3 id="totalTrainers">
-                    0
-                </h3>
-
-                <p>
-                    Trainers
-                </p>
-
-            </div>
-
-
-            <div class="stat-card">
-
-                <h3 id="totalTrainees">
-                    0
-                </h3>
-
-                <p>
-                    Trainees
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <div class="dashboard-grid">
-
-            <div class="card">
-
-                <h2>
-                    Recent Activity
-                </h2>
-
-                <div id="recentActivity">
-
-                    <p class="empty">
-                        No recent activity.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <div class="card">
-
-                <h2>
-                    Notifications
-                </h2>
-
-                <div id="overviewNotifications">
-
-                    <p class="empty">
-                        No notifications.
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-
-    <!-- =====================================================
-         USER MANAGEMENT
-    ===================================================== -->
-
-    <section
-        id="users"
-        class="dashboard-section"
-    >
-
-        <div class="section-header">
-
-            <h2>
-                User Management
-            </h2>
-
-            <!-- =================================================
-                 REFRESH USERS
-            ================================================= -->
-
-            <button
-                class="primary-btn"
-                onclick="refreshUsers()"
-            >
-                Refresh Users
-            </button>
-
-        </div>
-
-
-        <div class="search-box">
-
-            <input
-                type="text"
-                id="userSearch"
-                placeholder="Search users..."
-                oninput="searchUsers()"
-            >
-
-        </div>
-
-
-        <div class="card table-container">
-
-            <table>
-
-                <thead>
-
-                    <tr>
-
-                        <th>
-                            User ID
-                        </th>
-
-                        <th>
-                            Name
-                        </th>
-
-                        <th>
-                            Email
-                        </th>
-
-                        <th>
-                            Role
-                        </th>
-
-                        <th>
-                            Status
-                        </th>
-
-                        <th>
-                            Action
-                        </th>
-
-                    </tr>
-
-                </thead>
-
-
-                <!-- =================================================
-                     IMPORTANT:
-                     admin.js uses usersTableBody
-                ================================================= -->
-
-                <tbody id="usersTableBody">
-
-                </tbody>
-
-            </table>
-
-        </div>
-
-    </section>
-
-
-
-    <!-- =====================================================
-         ROLE MANAGEMENT
-    ===================================================== -->
-
-    <section
-        id="roles"
-        class="dashboard-section"
-    >
-
-        <h2>
-            Role Management
-        </h2>
-
-
-        <div class="dashboard-grid">
-
-
-            <div class="card">
-
-                <h3>
-                    Trainee
-                </h3>
-
-                <p>
-                    Can access assigned courses,
-                    resources, assessments and progress.
-                </p>
-
-            </div>
-
-
-            <div class="card">
-
-                <h3>
-                    Trainer
-                </h3>
-
-                <p>
-                    Can create courses, assessments,
-                    learning resources and monitor trainees.
-                </p>
-
-            </div>
-
-
-            <div class="card">
-
-                <h3>
-                    Admin
-                </h3>
-
-                <p>
-                    Can manage users, roles, courses
+                    Manage users, courses, learning activities
                     and platform operations.
                 </p>
 
             </div>
 
-        </div>
 
-    </section>
+            <div class="admin-info">
+
+                <div class="avatar" id="adminAvatar">
+                    A
+                </div>
+
+                <div>
+
+                    <strong id="adminName">
+                        Administrator
+                    </strong>
+
+                    <small>
+                        Admin
+                    </small>
+
+                </div>
+
+            </div>
+
+        </header>
 
 
 
-    <!-- =====================================================
+        <!-- =====================================================
+         OVERVIEW
+    ===================================================== -->
+
+        <section id="overview" class="dashboard-section active-section">
+
+            <h2>
+                Platform Overview
+            </h2>
+
+
+            <div class="stats-grid">
+
+
+                <div class="stat-card">
+
+                    <h3 id="totalUsers">
+                        0
+                    </h3>
+
+                    <p>
+                        Total Users
+                    </p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <h3 id="pendingUsers">
+                        0
+                    </h3>
+
+                    <p>
+                        Pending Approvals
+                    </p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <h3 id="totalTrainers">
+                        0
+                    </h3>
+
+                    <p>
+                        Trainers
+                    </p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <h3 id="totalTrainees">
+                        0
+                    </h3>
+
+                    <p>
+                        Trainees
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-grid">
+
+                <div class="card">
+
+                    <h2>
+                        Recent Activity
+                    </h2>
+
+                    <div id="recentActivity">
+
+                        <p class="empty">
+                            No recent activity.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h2>
+                        Notifications
+                    </h2>
+
+                    <div id="overviewNotifications">
+
+                        <p class="empty">
+                            No notifications.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+         USER MANAGEMENT
+    ===================================================== -->
+
+        <section id="users" class="dashboard-section">
+
+            <div class="section-header">
+
+                <h2>
+                    User Management
+                </h2>
+
+                <!-- =================================================
+                 REFRESH USERS
+            ================================================= -->
+
+                <button class="primary-btn" onclick="refreshUsers()">
+                    Refresh Users
+                </button>
+
+            </div>
+
+
+            <div class="search-box">
+
+                <input type="text" id="userSearch" placeholder="Search users..." oninput="searchUsers()">
+
+            </div>
+
+
+            <div class="card table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                User ID
+                            </th>
+
+                            <th>
+                                Name
+                            </th>
+
+                            <th>
+                                Email
+                            </th>
+
+                            <th>
+                                Role
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <!-- =================================================
+                     IMPORTANT:
+                     admin.js uses usersTableBody
+                ================================================= -->
+
+                    <tbody id="usersTableBody">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+         ROLE MANAGEMENT
+    ===================================================== -->
+
+        <section id="roles" class="dashboard-section">
+
+            <h2>
+                Role Management
+            </h2>
+
+
+            <div class="dashboard-grid">
+
+
+                <div class="card">
+
+                    <h3>
+                        Trainee
+                    </h3>
+
+                    <p>
+                        Can access assigned courses,
+                        resources, assessments and progress.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>
+                        Trainer
+                    </h3>
+
+                    <p>
+                        Can create courses, assessments,
+                        learning resources and monitor trainees.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>
+                        Admin
+                    </h3>
+
+                    <p>
+                        Can manage users, roles, courses
+                        and platform operations.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
          COURSE MANAGEMENT
     ===================================================== -->
 
-    <section
-        id="courses"
-        class="dashboard-section"
-    >
+        <section id="courses" class="dashboard-section">
 
-        <div class="section-header">
+            <div class="section-header">
 
-            <h2>
-                Course Management
-            </h2>
+                <h2>
+                    Course Management
+                </h2>
 
-        </div>
+            </div>
 
 
-        <div
-            id="adminCourseList"
-            class="course-grid"
-        >
+            <div id="adminCourseList" class="course-grid">
 
-            <p class="empty">
-                No courses available.
-            </p>
+                <p class="empty">
+                    No courses available.
+                </p>
 
-        </div>
+            </div>
 
-    </section>
+        </section>
 
 
 
-    <!-- =====================================================
+        <!-- =====================================================
          TRAINERS
     ===================================================== -->
 
-    <section
-        id="trainers"
-        class="dashboard-section"
-    >
+        <section id="trainers" class="dashboard-section">
 
-        <h2>
-            Trainers
-        </h2>
+            <h2>
+                Trainers
+            </h2>
 
 
-        <div class="card table-container">
+            <div class="card table-container">
 
-            <table>
+                <table>
 
-                <thead>
+                    <thead>
 
-                    <tr>
+                        <tr>
 
-                        <th>
-                            Name
-                        </th>
+                            <th>
+                                Name
+                            </th>
 
-                        <th>
-                            Email
-                        </th>
+                            <th>
+                                Email
+                            </th>
 
-                        <th>
-                            Status
-                        </th>
+                            <th>
+                                Status
+                            </th>
 
-                        <th>
-                            Action
-                        </th>
+                            <th>
+                                Action
+                            </th>
 
-                    </tr>
+                        </tr>
 
-                </thead>
+                    </thead>
 
 
-                <tbody id="trainersTable">
+                    <tbody id="trainersTable">
 
-                </tbody>
+                    </tbody>
 
-            </table>
+                </table>
 
-        </div>
+            </div>
 
-    </section>
+        </section>
 
 
 
-    <!-- =====================================================
+        <!-- =====================================================
          TRAINEES
     ===================================================== -->
 
-    <section
-        id="trainees"
-        class="dashboard-section"
-    >
+        <section id="trainees" class="dashboard-section">
 
-        <h2>
-            Trainees
-        </h2>
+            <h2>
+                Trainees
+            </h2>
 
 
-        <div class="card table-container">
+            <div class="card table-container">
 
-            <table>
+                <table>
 
-                <thead>
+                    <thead>
 
-                    <tr>
+                        <tr>
 
-                        <th>
-                            Name
-                        </th>
+                            <th>
+                                Name
+                            </th>
 
-                        <th>
-                            Email
-                        </th>
+                            <th>
+                                Email
+                            </th>
 
-                        <th>
-                            Status
-                        </th>
+                            <th>
+                                Status
+                            </th>
 
-                        <th>
-                            Action
-                        </th>
+                            <th>
+                                Action
+                            </th>
 
-                    </tr>
+                        </tr>
 
-                </thead>
+                    </thead>
 
 
-                <tbody id="traineesTable">
+                    <tbody id="traineesTable">
 
-                </tbody>
+                    </tbody>
 
-            </table>
+                </table>
 
-        </div>
+            </div>
 
-    </section>
+        </section>
 
 
 
-    <!-- =====================================================
+        <!-- =====================================================
          CERTIFICATIONS
     ===================================================== -->
 
-    <section
-        id="certifications"
-        class="dashboard-section"
-    >
+        <section id="certifications" class="dashboard-section">
 
-        <h2>
-            Certifications
-        </h2>
+            <h2>
+                Certifications
+            </h2>
 
 
-        <div
-            id="certificationList"
-            class="achievement-grid"
-        >
+            <div id="certificationList" class="achievement-grid">
 
-            <div class="achievement-card">
+                <div class="achievement-card">
 
-                <h3>
-                    Course Completion
-                </h3>
+                    <h3>
+                        Course Completion
+                    </h3>
 
-                <p>
-                    Certifications issued after
-                    successful course completion.
-                </p>
+                    <p>
+                        Certifications issued after
+                        successful course completion.
+                    </p>
 
-            </div>
+                </div>
 
 
-            <div class="achievement-card">
+                <div class="achievement-card">
 
-                <h3>
-                    Assessment Excellence
-                </h3>
+                    <h3>
+                        Assessment Excellence
+                    </h3>
 
-                <p>
-                    Recognition for outstanding
-                    assessment performance.
-                </p>
+                    <p>
+                        Recognition for outstanding
+                        assessment performance.
+                    </p>
 
-            </div>
+                </div>
 
 
-            <div class="achievement-card">
+                <div class="achievement-card">
 
-                <h3>
-                    Learning Achievement
-                </h3>
+                    <h3>
+                        Learning Achievement
+                    </h3>
 
-                <p>
-                    Recognition for consistent
-                    learning participation.
-                </p>
+                    <p>
+                        Recognition for consistent
+                        learning participation.
+                    </p>
+
+                </div>
 
             </div>
 
-        </div>
-
-    </section>
+        </section>
 
 
 
-    <!-- =====================================================
+        <!-- =====================================================
          ASSESSMENTS
     ===================================================== -->
 
-    <section
-        id="assessments"
-        class="dashboard-section"
-    >
+        <section id="assessments" class="dashboard-section">
 
-        <h2>
-            Assessment Statistics
-        </h2>
+            <h2>
+                Assessment Statistics
+            </h2>
 
 
-        <div class="stats-grid">
+            <div class="stats-grid">
 
 
-            <div class="stat-card">
+                <div class="stat-card">
 
-                <h3 id="totalAssessments">
-                    0
-                </h3>
+                    <h3 id="totalAssessments">
+                        0
+                    </h3>
 
-                <p>
-                    Total Assessments
-                </p>
+                    <p>
+                        Total Assessments
+                    </p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <h3 id="completedAssessments">
+                        0
+                    </h3>
+
+                    <p>
+                        Completed
+                    </p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <h3 id="averageScore">
+                        0%
+                    </h3>
+
+                    <p>
+                        Average Score
+                    </p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <h3 id="passingRate">
+                        0%
+                    </h3>
+
+                    <p>
+                        Passing Rate
+                    </p>
+
+                </div>
 
             </div>
 
-
-            <div class="stat-card">
-
-                <h3 id="completedAssessments">
-                    0
-                </h3>
-
-                <p>
-                    Completed
-                </p>
-
-            </div>
-
-
-            <div class="stat-card">
-
-                <h3 id="averageScore">
-                    0%
-                </h3>
-
-                <p>
-                    Average Score
-                </p>
-
-            </div>
-
-
-            <div class="stat-card">
-
-                <h3 id="passingRate">
-                    0%
-                </h3>
-
-                <p>
-                    Passing Rate
-                </p>
-
-            </div>
-
-        </div>
-
-    </section>
+        </section>
 
 
 
-    <!-- =====================================================
+        <!-- =====================================================
          PARTICIPATION
     ===================================================== -->
 
-    <section
-        id="participation"
-        class="dashboard-section"
-    >
+        <section id="participation" class="dashboard-section">
 
-        <h2>
-            Participation
-        </h2>
+            <h2>
+                Participation
+            </h2>
 
 
-        <div class="card table-container">
+            <div class="card table-container">
 
-            <table>
+                <table>
 
-                <thead>
+                    <thead>
 
-                    <tr>
+                        <tr>
 
-                        <th>
-                            Trainee
-                        </th>
+                            <th>
+                                Trainee
+                            </th>
 
-                        <th>
-                            Course
-                        </th>
+                            <th>
+                                Course
+                            </th>
 
-                        <th>
-                            Attendance
-                        </th>
+                            <th>
+                                Attendance
+                            </th>
 
-                        <th>
-                            Activities
-                        </th>
+                            <th>
+                                Activities
+                            </th>
 
-                        <th>
-                            Status
-                        </th>
+                            <th>
+                                Status
+                            </th>
 
-                    </tr>
+                        </tr>
 
-                </thead>
+                    </thead>
 
 
-                <tbody id="participationTable">
+                    <tbody id="participationTable">
 
-                </tbody>
+                    </tbody>
 
-            </table>
+                </table>
 
-        </div>
+            </div>
 
-    </section>
+        </section>
 
 
 
-    <!-- =====================================================
+        <!-- =====================================================
          NOTIFICATIONS
     ===================================================== -->
 
-    <section
-        id="notifications"
-        class="dashboard-section"
-    >
+        <section id="notifications" class="dashboard-section">
 
-        <div class="section-header">
+            <div class="section-header">
 
-            <h2>
-                Notifications
-            </h2>
+                <h2>
+                    Notifications
+                </h2>
 
-            <button
-                class="primary-btn"
-                onclick="createNotification()"
-            >
-                Create Notification
-            </button>
+                <button class="primary-btn" onclick="createNotification()">
+                    Create Notification
+                </button>
 
-        </div>
+            </div>
 
 
-        <div id="notificationList">
+            <div id="notificationList">
 
-            <p class="empty">
-                No notifications.
-            </p>
+                <p class="empty">
+                    No notifications.
+                </p>
 
-        </div>
+            </div>
 
-    </section>
+        </section>
 
 
 
-    <!-- =====================================================
+        <!-- =====================================================
          ACHIEVEMENTS & CONTENT
     ===================================================== -->
 
-    <section
-        id="content"
-        class="dashboard-section"
-    >
+        <section id="content" class="dashboard-section">
 
-        <div class="section-header">
+            <div class="section-header">
 
-            <h2>
-                Achievements & Content
-            </h2>
-
-        </div>
-
-
-        <div class="achievement-grid">
-
-
-            <div class="achievement-card">
-
-                <h3>
-                    Learning Champion
-                </h3>
-
-                <p>
-                    Awarded for exceptional learning
-                    consistency and participation.
-                </p>
+                <h2>
+                    Achievements & Content
+                </h2>
 
             </div>
 
 
-            <div class="achievement-card">
+            <div class="achievement-grid">
 
-                <h3>
-                    Top Performer
-                </h3>
 
-                <p>
-                    Awarded to trainees with
-                    outstanding assessment results.
-                </p>
+                <div class="achievement-card">
+
+                    <h3>
+                        Learning Champion
+                    </h3>
+
+                    <p>
+                        Awarded for exceptional learning
+                        consistency and participation.
+                    </p>
+
+                </div>
+
+
+                <div class="achievement-card">
+
+                    <h3>
+                        Top Performer
+                    </h3>
+
+                    <p>
+                        Awarded to trainees with
+                        outstanding assessment results.
+                    </p>
+
+                </div>
+
+
+                <div class="achievement-card">
+
+                    <h3>
+                        Active Contributor
+                    </h3>
+
+                    <p>
+                        Awarded for strong participation
+                        in organizational learning.
+                    </p>
+
+                </div>
 
             </div>
 
 
-            <div class="achievement-card">
+            <div class="card">
 
                 <h3>
-                    Active Contributor
+                    Platform Content
                 </h3>
 
                 <p>
-                    Awarded for strong participation
-                    in organizational learning.
+                    Manage achievements, learning content,
+                    announcements and platform resources
+                    from this section.
                 </p>
 
             </div>
 
-        </div>
+        </section>
 
 
-        <div class="card">
-
-            <h3>
-                Platform Content
-            </h3>
-
-            <p>
-                Manage achievements, learning content,
-                announcements and platform resources
-                from this section.
-            </p>
-
-        </div>
-
-    </section>
-
-
-</main>
+    </main>
 
 
 
-<!-- =========================================================
+    <!-- =========================================================
      JAVASCRIPT
 ========================================================= -->
 
-<script src="admin.js"></script>
+    <script src="admin.js"></script>
 
 </body>
 
